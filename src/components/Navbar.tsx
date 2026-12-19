@@ -42,7 +42,8 @@ export function Navbar() {
           {/* Logo placeholder + wordmark */}
           <Link to="/" className="flex items-center gap-3">
             <div
-              className="flex h-9 w-20 shrink-0 items-center justify-center gap-1 rounded-lg border border-dashed border-red-400 bg-red-50 px-1.5"
+              data-photo-slot="contain"
+              className="relative flex h-9 w-20 shrink-0 items-center justify-center gap-1 rounded-lg border border-dashed border-red-400 bg-red-50 px-1.5"
               title="Yaha Company Logo ki image aani chahiye"
             >
               <ImagePlus className="h-3 w-3 shrink-0 text-red-600" />

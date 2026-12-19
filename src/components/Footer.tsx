@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, Pencil, Phone } from 'lucide-react';
+import { ArrowUpRight, Lock, Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { useOpenLogin } from '../editor/SiteEditor';
 
 const QUICK_LINKS = [
   { to: '/', label: 'Home' },
@@ -13,6 +14,7 @@ const QUICK_LINKS = [
 const colHead = 'font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-brand-300';
 
 export function Footer() {
+  const openLogin = useOpenLogin();
   return (
     <footer className="relative overflow-hidden bg-ink text-white/65">
       <div className="mx-auto max-w-[90rem] px-5 pt-20 sm:px-8 lg:px-12">
@@ -107,17 +109,16 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.
           </p>
           <p>ISO 13485:2016 · ISO 9001:2015 · BIS IS 13422:2024 · CDSCO Form MD-5</p>
-          {/* page editor: only on our own computer, never on the published site */}
-          {import.meta.env.DEV && (
-            <Link
-              to="/products?edit=1"
-              onClick={() => window.scrollTo(0, 0)}
-              className="inline-flex items-center gap-2 self-start rounded-full bg-brand-500 px-5 py-2.5 font-sans text-sm font-semibold normal-case tracking-normal text-white transition-colors hover:bg-white hover:text-ink"
-            >
-              <Pencil className="h-4 w-4" />
-              Edit
-            </Link>
-          )}
+          {/* opens the page editor (password) */}
+          <button
+            type="button"
+            data-no-edit
+            onClick={openLogin}
+            className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 px-5 py-2.5 font-sans text-sm font-semibold normal-case tracking-normal text-white transition-colors hover:bg-white hover:text-ink"
+          >
+            <Lock className="h-4 w-4" />
+            Login
+          </button>
         </div>
       </div>
 

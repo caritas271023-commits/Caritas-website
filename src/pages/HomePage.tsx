@@ -165,7 +165,7 @@ export function HomePage() {
           <p className="hero-fade font-wide text-[clamp(0.9rem,1.9vw,2rem)] font-extrabold uppercase tracking-[-0.02em]">
             Sterile Latex Surgical Gloves
           </p>
-          <h1 className="font-wide mt-2 overflow-hidden whitespace-nowrap text-[15.2vw] font-black uppercase leading-[0.82] tracking-[-0.055em]">
+          <h1 data-edit-whole="char" className="font-wide mt-2 overflow-hidden whitespace-nowrap text-[15.2vw] font-black uppercase leading-[0.82] tracking-[-0.055em]">
             {HERO_PRODUCT.split('').map((ch, i) => (
               <span key={i} className="hero-char inline-block">
                 {ch}

@@ -43,7 +43,7 @@ export function PageBanner({ title, subtitle, breadcrumb, index = '00', imageUrl
 
         <div className="mt-10 grid items-end gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <h1 className="text-[clamp(2.1rem,10.5vw,4.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-ink lg:text-[min(6.5rem,5.3vw)]">
+            <h1 data-edit-whole="word" className="text-[clamp(2.1rem,10.5vw,4.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-ink lg:text-[min(6.5rem,5.3vw)]">
               {words.map((w, i) => (
                 <span key={i} className="mr-[0.18em] inline-block overflow-hidden pb-[0.04em] align-bottom">
                   <span className="pb-line inline-block">{w}</span>

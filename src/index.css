@@ -135,10 +135,17 @@ html.lenis-stopped { overflow: hidden; }
   .or-pulse, .or-arrow { animation: none; }
 }
 
-/* Page editor (only while editing on our own computer) */
-.page-editing .pe-text { cursor: text; border-radius: 3px; outline: 1px dashed rgba(20, 154, 94, 0.55); outline-offset: 2px; user-select: text; -webkit-user-select: text; }
-.page-editing .pe-text:hover { outline: 2px solid #34b578; }
-.page-editing .pe-text:focus { outline: 2px solid #f59e0b; background: rgba(245, 158, 11, 0.18); }
-.page-editing .pe-text:empty { display: inline-block; min-width: 3ch; min-height: 1em; }
-.page-editing img, .page-editing [data-photo-slot] { cursor: pointer; }
-.page-editing img:hover, .page-editing [data-photo-slot]:hover { outline: 3px solid #f59e0b; outline-offset: -3px; }
+/* Page editor: only while somebody is logged in */
+.site-editing .pe-text { pointer-events: auto; cursor: text; border-radius: 3px; outline: 1px dashed rgba(20, 154, 94, 0.55); outline-offset: 2px; user-select: text; -webkit-user-select: text; }
+.site-editing .pe-text:hover { outline: 2px solid #34b578; }
+.site-editing .pe-text:focus { outline: 2px solid #f59e0b; background: rgba(245, 158, 11, 0.18); }
+.site-editing .pe-text:empty { display: inline-block; min-width: 3ch; min-height: 1em; }
+.site-editing [data-edit-region='nav'] .pe-text:not([contenteditable]) { cursor: pointer; outline: none; }
+.site-editing [data-edit-region] :is(img, video, [data-photo-slot]) { cursor: pointer; }
+.site-editing [data-edit-region] :is(img, [data-photo-slot]):hover { outline: 3px solid #f59e0b; outline-offset: -3px; }
+.site-editing [data-pe-selected] { outline: 3px solid #f59e0b !important; outline-offset: 3px; }
+.site-editing [data-edit-region] iframe { pointer-events: none; }
+.site-editing [data-edit-region='nav'] header { top: 4rem; }
+.site-editing .animate-marquee { animation-play-state: paused; }
+/* parts that normally fade in while scrolling are always visible in the editor */
+.site-editing :is([data-reveal], .hero-figure, .hero-fade, .pb-fade, .spec-num, .process-dot, .process-text) { opacity: 1 !important; }

@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { pageEditor } from './page-editor-server.mjs'
+import { localEditor } from './server/local-editor.mjs'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), pageEditor()],
+  plugins: [react(), tailwindcss(), localEditor()],
 })

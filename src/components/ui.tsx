@@ -170,11 +170,12 @@ export function Marquee({ items, tone = 'dark' }: { items: string[]; tone?: 'dar
   const toneClass =
     tone === 'green' ? 'bg-brand-500 text-ink' : tone === 'light' ? 'bg-white text-ink border-y border-line' : 'bg-ink text-white';
   const row = [...items, ...items];
+  const half = items.length;
   return (
     <div className={`overflow-hidden py-5 ${toneClass}`}>
-      <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
+      <div data-mirror-box className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
         {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-10 font-display text-xl font-extrabold uppercase tracking-tight sm:text-2xl">
+          <span key={i} data-mirror={i < half ? undefined : ''} className="flex items-center gap-10 font-display text-xl font-extrabold uppercase tracking-tight sm:text-2xl">
             {t}
             <span className={`h-2.5 w-2.5 rotate-45 ${tone === 'green' ? 'bg-ink' : 'bg-brand-400'}`} />
           </span>
