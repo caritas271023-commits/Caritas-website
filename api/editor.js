@@ -1,10 +1,11 @@
-// Vercel function: /api/editor. Needs EDITOR_PASSWORD, EDITOR_SECRET and GITHUB_TOKEN in the project settings.
+// Vercel function: /api/editor. Needs EDITOR_PASSWORD and GITHUB_TOKEN in the project settings.
 import { editorApi } from '../server/editor-core.mjs';
 import { githubStore } from '../server/github-store.mjs';
 
 const handle = editorApi({
   password: process.env.EDITOR_PASSWORD,
-  secret: process.env.EDITOR_SECRET,
+  // signs the login; never leaves the server
+  secret: process.env.EDITOR_SECRET || process.env.GITHUB_TOKEN,
   store: githubStore({
     token: process.env.GITHUB_TOKEN,
     repo: process.env.GITHUB_REPO || 'caritas271023-commits/Caritas-website',

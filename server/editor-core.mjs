@@ -87,7 +87,7 @@ export function editorApi({ password, secret, store }) {
 
   return async ({ method, origin, host, token, body }) => {
     try {
-      if (!password || !secret) throw new HttpError(503, 'The editor is not set up on this server yet');
+      if (!password || !secret) throw new HttpError(503, 'The editor is not set up yet: EDITOR_PASSWORD or GITHUB_TOKEN is missing on the server');
       let sameSite = false;
       try {
         sameSite = new URL(origin).host === host;
