@@ -1,7 +1,18 @@
 // Saves edits as one commit on GitHub; the hosting then rebuilds the site by itself.
 import { CONFLICT, EDITS_FILE, HttpError, gitSha, toFile } from './editor-core.mjs';
 
-export function githubStore({ token, repo, branch = 'main', api = 'https://api.github.com' }) {
+// a key is often pasted with a space, a line break, quotes or its name in front
+const cleanKey = (v) => String(v ?? '').replace(/[\s"'`]/g, '').replace(/^(GITHUB_TOKEN=|Bearer)/i, '');
+
+function keyProblem(status, token) {
+  if (!token) return 'GITHUB_TOKEN is missing on the server';
+  if (status !== 401) return 'The GitHub key has no write access. It needs Contents: Read and write for this repository';
+  if (!/^(github_pat_|ghp_)/.test(token)) return 'The value in GITHUB_TOKEN is not a GitHub key. A key starts with github_pat_';
+  return 'GitHub says the key in GITHUB_TOKEN is wrong, incomplete or expired. Make a new key, save it and redeploy';
+}
+
+export function githubStore({ token: rawToken, repo, branch = 'main', api = 'https://api.github.com' }) {
+  const token = cleanKey(rawToken);
   const gh = async (method, path, body) => {
     const r = await fetch(`${api}/repos/${repo}${path}`, {
       method,
@@ -17,7 +28,7 @@ export function githubStore({ token, repo, branch = 'main', api = 'https://api.g
     if (r.ok) return json;
     console.error('[editor] GitHub', r.status, method, path, json.message);
     if (r.status === 401 || r.status === 403 || r.status === 404)
-      throw new HttpError(502, 'GitHub did not accept the key. The GITHUB_TOKEN is missing, expired or has no write access');
+      throw new HttpError(502, keyProblem(r.status, token));
     throw Object.assign(new HttpError(502, 'GitHub could not save the change. Please try again'), { github: r.status });
   };
   const read = async (ref) => {
