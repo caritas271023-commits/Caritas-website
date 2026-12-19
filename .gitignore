@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.env*
+*.log
+src/data/*.tmp
+# internal working files, not part of the website (this repo is public)
+blender/
+*.xlsx
