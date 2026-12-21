@@ -65,6 +65,18 @@
       "0/0/7/0/0/0/1/0/0:0": {
         "from": "From operating theatres to distribution warehouses, our gloves serve every part of healthcare. Surgeons rely on our sterile surgical gloves for long procedures, while doctors, dentists, lab teams and vets use our examination gloves for everyday care. Every glove is made from natural rubber latex at our own plant in Gujarat, checked batch by batch, and packed to reach hospitals, clinics and distributors in steady supply, with a capacity of 100 million gloves a year.",
         "to": "From operating theatres to distribution warehouses, our gloves serve every part of healthcare. Surgeons & Doctors rely on our Sterile Surgical Gloves for long procedures, dentists, lab teams and vets use our Examination Gloves for everyday care. Every glove is made from Natural Rubber Latex at our own plant in Gujarat, checked batch by batch, and packed to reach hospitals, clinics and distributors in steady supply, with a capacity of 100 million gloves a year."
+      },
+      "0/0/7/0/1/0/2:0": {
+        "from": "Sterile surgical gloves for operating theatres and examination gloves for wards, OPDs and emergency care.",
+        "to": "Sterile Surgical Gloves for operating theatres and Examination Gloves for wards, OPDs and emergency care."
+      },
+      "0/0/7/0/1/3/2:0": {
+        "from": "Surgical and examination gloves for animal surgery, treatment and everyday clinic use.",
+        "to": "Our company offers OEM and private label manufacturing solutions for domestic and international brands."
+      },
+      "0/0/7/0/1/3/1:0": {
+        "from": "Veterinary Services",
+        "to": "OEM & PRIVATE LABel MANUFACTURING"
       }
     },
     "images": {
