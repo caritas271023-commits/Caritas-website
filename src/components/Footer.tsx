@@ -51,7 +51,7 @@ export function Footer() {
               </div>
               <div className="flex gap-3">
                 <dt className="w-14 shrink-0 font-mono uppercase text-white/70">CIN</dt>
-                <dd className="font-semibold leading-relaxed text-red-400">
+                <dd className="font-mono text-white/80">
                   Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha Company CIN Number aana chahiye
                 </dd>
               </div>
