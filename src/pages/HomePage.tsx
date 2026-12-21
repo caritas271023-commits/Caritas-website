@@ -189,7 +189,7 @@ export function HomePage() {
 
         {/* Vertical tab (certifications) */}
         <Link
-          to="/quality#certifications"
+          to="/certificates"
           className="hero-fade absolute right-0 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-6 bg-white px-3 py-5 text-ink shadow-xl transition-colors hover:bg-ink hover:text-white sm:flex"
         >
           <ShieldCheck className="h-5 w-5" />
@@ -465,7 +465,7 @@ export function HomePage() {
               label="Certifications"
               title="Certifications"
               action={
-                <Link to="/quality#certifications" className={btnOutline}>
+                <Link to="/certificates" className={btnOutline}>
                   View All 5 Certificates
                   <ArrowRight className="h-4 w-4" />
                 </Link>

@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { to: '/about', label: 'About Us' },
   { to: '/products', label: 'Products' },
   { to: '/quality', label: 'Quality' },
+  { to: '/certificates', label: 'Certificates' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -27,7 +28,7 @@ export function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
         <div
-          className={`mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 rounded-2xl px-4 transition-all duration-500 sm:px-6 ${
+          className={`mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-4 rounded-2xl xl:gap-6 px-4 transition-all duration-500 sm:px-6 ${
             scrolled && !open
               ? 'bg-white/90 shadow-[0_10px_40px_-12px_rgba(7,20,15,0.25)] ring-1 ring-ink/5 backdrop-blur-xl'
               : 'bg-transparent'
@@ -44,21 +45,21 @@ export function Navbar() {
               <span className="text-[0.5rem] font-bold leading-tight text-red-700">Logo Missing</span>
             </div>
             <div className={`hidden leading-none sm:block ${open ? 'text-white' : 'text-ink'}`}>
-              <p className="font-wide text-[0.95rem] font-extrabold uppercase tracking-tight">{COMPANY_INFO.shortName}</p>
+              <p className="font-wide text-[0.95rem] font-extrabold uppercase tracking-tight lg:max-xl:text-xs">{COMPANY_INFO.shortName}</p>
               <p className="mt-1 font-mono text-[0.5625rem] uppercase tracking-[0.2em] opacity-70">Carisafe · Onsafe</p>
             </div>
             <span className="sr-only">Caritas Safety home page</span>
           </Link>
 
           {/* Desktop links */}
-          <nav aria-label="Main menu" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main menu" className="hidden shrink-0 items-center lg:flex min-[1400px]:gap-1">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  `whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3 min-[1400px]:px-4 ${
                     isActive ? 'bg-ink text-white' : 'text-ink/75 hover:bg-ink/5 hover:text-ink'
                   }`
                 }
@@ -68,10 +69,10 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               to="/contact#enquiry-form"
-              className={`hidden items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors sm:inline-flex ${
+              className={`hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors sm:inline-flex ${
                 open ? 'border-white/30 text-white' : 'border-ink/25 text-ink hover:bg-ink hover:text-white'
               }`}
             >

@@ -8,6 +8,7 @@ const QUICK_LINKS = [
   { to: '/about', label: 'About Us' },
   { to: '/products', label: 'Products' },
   { to: '/quality', label: 'Quality & Manufacturing' },
+  { to: '/certificates', label: 'Certificates' },
   { to: '/contact', label: 'Contact Us' },
 ];
 

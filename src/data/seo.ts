@@ -31,9 +31,15 @@ export const ROUTES: RouteInfo[] = [
   },
   {
     path: '/quality',
-    title: 'Quality, Manufacturing & Certifications | Caritas Safety Products',
+    title: 'Quality & Manufacturing | Caritas Safety Products',
     description:
-      'How we make and test every glove, and our certificates: ISO 13485:2016, ISO 9001:2015, BIS IS 13422:2024, CDSCO MD-5 and Market Standing Certificate.',
+      'How Caritas Safety Products makes and tests every latex glove: each stage of our automated plant in Mehsana, our quality tests and the standards we follow.',
+  },
+  {
+    path: '/certificates',
+    title: 'Certificates & Licences | Caritas Safety Products',
+    description:
+      'See and download our certificates: ISO 13485:2016, ISO 9001:2015, BIS IS 13422:2024, CDSCO MD-5 and Market Standing Certificate, with licence numbers and validity.',
   },
   {
     path: '/contact',

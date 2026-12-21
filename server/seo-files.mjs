@@ -91,6 +91,7 @@ const TOP_PHOTO = {
   '/about': ['/images/cover-page-photo.jpeg', '(min-width: 1024px) 40vw, 92vw'],
   '/products': ['/renders/glove-surgical.webp', '(min-width: 1024px) 25vw, 55vw'],
   '/quality': ['/images/machine-1.jpeg', '(min-width: 1024px) 40vw, 92vw'],
+  '/certificates': ['/images/machine-3.jpeg', '(min-width: 1024px) 40vw, 92vw'],
 };
 function preload(route, files) {
   const [src, sizes] = TOP_PHOTO[route] ?? [];
@@ -120,7 +121,7 @@ const head = (r, chunk, files = []) => `<title>${esc(r.title)}</title>
     ${preload(r.path, files)}${chunk ? `\n    <link rel="modulepreload" crossorigin href="/${chunk}" />` : ''}`;
 
 /** source file of each page, to load it together with the main script */
-const PAGE_FILES = { '/': 'HomePage', '/about': 'AboutPage', '/products': 'ProductsPage', '/quality': 'QualityPage', '/contact': 'ContactPage' };
+const PAGE_FILES = { '/': 'HomePage', '/about': 'AboutPage', '/products': 'ProductsPage', '/quality': 'QualityPage', '/certificates': 'CertificatesPage', '/contact': 'ContactPage' };
 
 export function seoFiles() {
   let shell = '';

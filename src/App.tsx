@@ -18,6 +18,7 @@ const PAGES: Record<string, () => Promise<{ default: ComponentType }>> = {
   '/about': () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
   '/products': () => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })),
   '/quality': () => import('./pages/QualityPage').then((m) => ({ default: m.QualityPage })),
+  '/certificates': () => import('./pages/CertificatesPage').then((m) => ({ default: m.CertificatesPage })),
   '/contact': () => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
 };
 // the page we open on starts downloading at once

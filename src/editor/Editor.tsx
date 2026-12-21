@@ -36,7 +36,7 @@ type Props = {
 };
 type Target = { region: string; id: string };
 
-const PAGE_NAMES: Record<string, string> = { '/': 'Home', '/about': 'About Us', '/products': 'Products', '/quality': 'Quality', '/contact': 'Contact' };
+const PAGE_NAMES: Record<string, string> = { '/': 'Home', '/about': 'About Us', '/products': 'Products', '/quality': 'Quality', '/certificates': 'Certificates', '/contact': 'Contact' };
 /** clicking a text selects the whole row / card it sits in */
 const ITEM = 'li, tr, figure, dl > div';
 /** cannot be copied: they only work once */
