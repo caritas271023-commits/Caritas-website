@@ -347,7 +347,12 @@
         "to": "CARITAS SAFETY PRODUCTS PVT. LTD."
       }
     },
-    "images": {},
+    "images": {
+      "0/0/0/0/0": {
+        "from": "/images/caritas-logo.webp",
+        "to": "/images/caritas-logo.webp"
+      }
+    },
     "links": {},
     "dups": [],
     "hidden": {},
