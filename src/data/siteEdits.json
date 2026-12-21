@@ -206,12 +206,51 @@
       "0/0/1/0/1/0/1/0/1/1:0": {
         "from": "Carisafe · Onsafe",
         "to": "Carisafe · Carisafe Robust"
+      },
+      "0/0/2/0/0/3:0": {
+        "from": "Our purpose is simple: to deliver reliable hand protection that lets healthcare professionals work with confidence and keeps patients safe.",
+        "to": "Our purpose is simple: to deliver reliable hand proection that lets healthcare professionals work with confidence and keeps patients safe."
+      },
+      "0/0/2/0/0/2:0": {
+        "from": "To manufacture safe, comfortable and consistent medical gloves, and to deliver them reliably to every healthcare professional who depends on them.",
+        "to": "To manufacture dependable Medical Gloves through quality-driven processes, ensuring protection, comfort and confidence in every pair."
+      },
+      "0/0/2/0/1/2:0": {
+        "from": "We aim to grow our presence across domestic and international markets, becoming a trusted name in medical-grade hand protection.",
+        "to": "To become a trusted global name in medical glove manufacturing through innovation, consistent quality and lasting customer relationships."
+      },
+      "0/0/4/0/1/0/1:0": {
+        "from": "Built for Healthcare",
+        "to": "SPECIALISED LATEX MANUFACTURING"
+      },
+      "0/0/4/0/1/0/2:0": {
+        "from": "Our gloves are designed around the needs of the people who depend on them most: surgeons, clinicians and care teams. Each pair supports their work and protects lives.",
+        "to": "Our dedicated focus on latex surgical and examination gloves allows us to concentrate on product quality, manufacturing precision and consistency."
+      },
+      "0/0/4/0/1/1/1:0": {
+        "from": "Modern Manufacturing, Consistent Results",
+        "to": "QUALITY AT EVERY STAGE"
+      },
+      "0/0/4/0/1/1/2:0": {
+        "from": "Our facility combines contemporary infrastructure with advanced production technology, ensuring uniform quality, efficient output and dependable performance in every batch.",
+        "to": "From raw material selection to final inspection, we emphasise process control and attention to detail to deliver dependable products batch after batch."
+      },
+      "0/0/4/0/1/2/1:0": {
+        "from": "A Complete Range for Every Requirement",
+        "to": "SOLUTIONS FOR DIVERSE MARKETS"
+      },
+      "0/0/4/0/1/2/2:0": {
+        "from": "Surgical and examination gloves in multiple sizes, in powdered and powder-free options, serve hospitals, clinics, laboratories and the wider medical industry.",
+        "to": "With powdered and powder-free variants across surgical and examination gloves, we cater to the varied requirements of distributors, healthcare providers and international buyers."
       }
     },
     "images": {},
     "links": {},
     "dups": [],
-    "hidden": {},
+    "hidden": {
+      "0/0/2/0/0/3": "Our purpose is simple: to deliver reliable hand protection t",
+      "0/0/2/0/1/3": "We keep investing in technology, process optimisation and ma"
+    },
     "order": {}
   }
 }
