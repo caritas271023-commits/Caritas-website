@@ -38,8 +38,8 @@ const HERO_PRODUCT = 'Carisafe';
 
 // operating theatre film (blender/or2.py); `gloves` comes from points.json and tells the arrow where to point
 const THEATRE = {
-  wide: { still: '/renders/theatre/wide.webp', film: '/renders/theatre/wide.mp4', width: 1600, height: 900, gloves: { x: 0.543, y: 0.53 }, focusX: 0.58 },
-  tall: { still: '/renders/theatre/tall.webp', film: '/renders/theatre/tall.mp4', width: 1080, height: 1440, gloves: { x: 0.56, y: 0.516 }, focusX: 0.5 },
+  wide: { still: '/renders/theatre/wide.webp?v=2', film: '/renders/theatre/wide.mp4?v=2', width: 1600, height: 900, gloves: { x: 0.543, y: 0.53 }, focusX: 0.58 },
+  tall: { still: '/renders/theatre/tall.webp?v=2', film: '/renders/theatre/tall.mp4?v=2', width: 1080, height: 1440, gloves: { x: 0.56, y: 0.516 }, focusX: 0.5 },
 };
 
 const PROCESS = [
