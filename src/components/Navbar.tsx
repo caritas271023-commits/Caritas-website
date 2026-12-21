@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ImagePlus } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { useScrolledPast } from './useScrolledPast';
 
@@ -34,19 +34,19 @@ export function Navbar() {
               : 'bg-transparent'
           }`}
         >
-          {/* Logo placeholder + wordmark */}
-          <Link to="/" className="flex items-center gap-3">
-            <div
-              data-photo-slot="contain"
-              className="relative flex h-9 w-20 shrink-0 items-center justify-center gap-1 rounded-lg border border-dashed border-red-400 bg-red-50 px-1.5"
-              title="Yaha Company Logo ki image aani chahiye"
-            >
-              <ImagePlus className="h-3 w-3 shrink-0 text-red-600" />
-              <span className="text-[0.5rem] font-bold leading-tight text-red-700">Logo Missing</span>
-            </div>
-            <div className={`hidden leading-none sm:block ${open ? 'text-white' : 'text-ink'}`}>
-              <p className="font-wide text-[0.95rem] font-extrabold uppercase tracking-tight lg:max-xl:text-xs">{COMPANY_INFO.shortName}</p>
-              <p className="mt-1 font-mono text-[0.5625rem] uppercase tracking-[0.2em] opacity-70">Carisafe · Onsafe</p>
+          {/* Company logo; white while the dark phone menu is open */}
+          <Link to="/" className="flex shrink-0 items-center gap-3">
+            <img
+              src="/images/caritas-logo.webp"
+              width={640}
+              height={162}
+              alt="Caritas Safety Products Pvt. Ltd. logo"
+              className={`h-9 w-auto sm:h-11 ${open ? 'brightness-0 invert' : ''}`}
+            />
+            {/* the logo already carries the company name; kept so that texts saved in the page editor still find their place */}
+            <div className="hidden">
+              <p>{COMPANY_INFO.shortName}</p>
+              <p>Carisafe · Onsafe</p>
             </div>
             <span className="sr-only">Caritas Safety home page</span>
           </Link>
