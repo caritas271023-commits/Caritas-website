@@ -97,6 +97,14 @@
       "0/0/3/0/1/1/0/1:0": {
         "from": "Carisafe / Onsafe",
         "to": "Carisafe"
+      },
+      "0/0/3/0/1/2/1/1:0": {
+        "from": "Specialty Gloves",
+        "to": "nitrile examination gloves powder-free"
+      },
+      "0/0/3/0/1/2/1/2:0": {
+        "from": "Purpose-built latex gloves for procedures that ask for more grip, more reach or a finer sense of touch.",
+        "to": "Powder-Free Nitrile Examination Gloves offer a comfortable fit, flexibility and reliable protection. Made from synthetic nitrile rubber. Suitable for medical examinations, healthcare facilities, laboratories and various professional applications. The powder-free design supports clean handling and reduces powder-related contamination."
       }
     },
     "images": {
@@ -107,6 +115,10 @@
       "0/0/3/0/1/1/0/2": {
         "from": "/renders/glove-exam.webp",
         "to": "/images/edited/d41073407a87f4e7.webp"
+      },
+      "0/0/3/0/1/2/0/2": {
+        "from": "/renders/glove-long.webp",
+        "to": "/images/edited/8355a2f55c988173.webp"
       }
     },
     "links": {},
