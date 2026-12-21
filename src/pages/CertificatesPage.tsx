@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { CheckCircle2, Download, ExternalLink } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
-import { Container, MissingNote, SectionHead, useReveal } from '../components/ui';
+import { Container, SectionHead, useReveal } from '../components/ui';
 import { CERTIFICATIONS } from '../data/siteData';
 
 export function CertificatesPage() {
@@ -23,12 +23,7 @@ export function CertificatesPage() {
       <section id="certifications" className="bg-grid-dark scroll-mt-24 bg-ink py-24 text-white sm:py-32">
         <Container>
           <div data-reveal>
-            <SectionHead index="01" label="Verified Compliance & Licences" title="Official Regulatory Credentials" tone="dark">
-              <MissingNote tone="dark">
-                Note: Brochure Pages 6–7 mein 9 blank certificate slots (1–9) diye hain — Drive mein 5 certificates available hain; slots 6–9 brochure mein
-                missing/blank hain.
-              </MissingNote>
-            </SectionHead>
+            <SectionHead index="01" label="Verified Compliance & Licences" title="Official Regulatory Credentials" tone="dark" />
           </div>
 
           <div className="mt-14 grid gap-5 md:grid-cols-2">
