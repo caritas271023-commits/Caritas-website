@@ -1,14 +1,139 @@
 {
   "/products": {
-    "texts": {},
-    "images": {},
+    "texts": {
+      "0/0/0/0/1/0/1:0": {
+        "from": "Medical-grade latex surgical gloves, examination gloves, and specialty nitrile gloves engineered for clinical safety, comfort, and reliability.",
+        "to": "Medical-grade Latex Surgical Gloves, Examination Gloves, and specialty Nitrile Gloves Engineered for clinical safety, comfort, and reliability."
+      },
+      "0/0/1/0/0/3:0": {
+        "from": "Specialty Gloves",
+        "to": "Powder-free Nitrile Examination Gloves"
+      },
+      "0/0/3/0/1/3/0/1/0:0": {
+        "from": "Powdered (Natural rubber latex with absorbable corn starch)",
+        "to": "Powdered (Natural rubber latex)"
+      },
+      "0/0/3/0/1/2:0": {
+        "from": "Sterile surgical gloves are single-use, anatomically shaped natural rubber latex gloves designed to provide a sterile barrier and tactile sensitivity during surgical procedures. Available in powdered (absorbable corn starch powder) and powder-free variants.",
+        "to": "Sterile Surgical Gloves are single-use, anatomically shaped Natural Rubber Latex Gloves designed to provide a sterile barrier and tactile sensitivity during surgical procedures. Available in powdered and powder-free variants."
+      },
+      "0/0/3/0/1/4/2:0": {
+        "from": "Sterilised by Ethylene Oxide (EO) or Gamma irradiation",
+        "to": "Sterilised by Ethylene Oxide (EO)"
+      },
+      "0/0/4/0/1/4/1:0": {
+        "from": "Available in powdered and powder-free (chlorinated, textured) options",
+        "to": "Available in powdered and powder-free"
+      },
+      "0/0/6/0/1/0/1/0/6/1:0": {
+        "from": "Ethylene Oxide (EO) / Gamma",
+        "to": "Ethylene Oxide (EO)"
+      },
+      "0/0/6/0/1/2/1/0/0/1:0": {
+        "from": "0.19",
+        "to": "0.17"
+      },
+      "0/0/6/0/1/2/1/1/0/1:0": {
+        "from": "0.17",
+        "to": "0.16"
+      },
+      "0/0/6/0/1/2/1/2/0/1:0": {
+        "from": "0.14",
+        "to": "0.13"
+      },
+      "0/0/6/0/1/3/1/0/1/1/1:0": {
+        "from": "900 min",
+        "to": "850 min"
+      },
+      "0/0/6/0/1/3/1/0/1/1/2:0": {
+        "from": "860 min",
+        "to": "800 min"
+      },
+      "0/0/6/0/1/3/1/0/1/0/1:0": {
+        "from": "27 min",
+        "to": "25 min"
+      },
+      "0/0/6/0/1/3/1/0/1/0/2:0": {
+        "from": "22 min",
+        "to": "21 min"
+      },
+      "0/0/6/0/1/5/1:0": {
+        "from": "Product Packaging",
+        "to": "Product Packaging FOR SURGICAL GLOVES"
+      },
+      "0/0/6/0/1/5/2/0:0": {
+        "from": "8 boxes × 50 pairs = 400 pairs per carton",
+        "to": "10 boxes × 50 pairs = 500 pairs per carton"
+      },
+      "0/0/6/0/0/0/1/0/0:0": {
+        "from": "Product description, physical dimensions, thickness and physical properties of Carisafe sterile latex surgical gloves.",
+        "to": "Product description, thickness and physical properties of Sterile Latex Surgical Gloves."
+      },
+      "0/0/7/0/0/0/1/0/0:0": {
+        "from": "Product description, physical dimensions, thickness and safety limits of our powdered and powder-free examination gloves.",
+        "to": "Product description, and safety limits of our powdered and powder-free examination gloves."
+      },
+      "0/0/7/0/1/3/2/1:0": {
+        "from": "Powder-free: 10 boxes × 100 pcs = 1,000 pcs per carton",
+        "to": "Powder-free: 20 boxes × 100 pcs = 2,000 pcs per carton"
+      },
+      "0/0/8/0/1/0/1/0/1:0": {
+        "from": "5.5 – 9.0",
+        "to": "6.0 – 8.0"
+      },
+      "0/0/8/0/1/0/1/0/3:0": {
+        "from": "0.14 – 0.19 mm",
+        "to": "0.14 – 0.17 mm"
+      },
+      "0/0/8/0/1/0/1/0/5:0": {
+        "from": "50 pairs × 8 boxes / 25 pairs × 20 boxes per carton",
+        "to": "50 pairs × 10 boxes = 500 pairs per carton"
+      },
+      "0/0/8/0/1/0/1/1/5:0": {
+        "from": "50 pairs × 8 boxes / 25 pairs × 20 boxes per carton",
+        "to": "50 pairs × 10 boxes = 500 pairs per carton"
+      },
+      "0/0/8/0/1/0/1/4/1:0": {
+        "from": "5.5 – 9.0",
+        "to": "XS – XL"
+      },
+      "0/0/8/0/1/0/1/4/2:0": {
+        "from": "270 – 285 mm",
+        "to": "240 mm"
+      },
+      "0/0/8/0/1/0/1/4/0:0": {
+        "from": "Specialty — Textured Gloves",
+        "to": "Nitrile Examination Gloves - Powder-Free"
+      }
+    },
+    "images": {
+      "0/0/0/0/1/1/0/0": {
+        "from": "/renders/glove-surgical.webp",
+        "to": "/images/edited/b9dcab06e4154190.webp"
+      },
+      "0/0/3/0/0/0/2": {
+        "from": "/renders/glove-surgical.webp",
+        "to": "/images/edited/aacb848869bf62c6.webp"
+      },
+      "0/0/4/0/0/0/2": {
+        "from": "/renders/glove-exam.webp",
+        "to": "/images/edited/1447134a3392f4a6.webp"
+      }
+    },
     "links": {},
     "dups": [],
     "hidden": {
       "0/0/6/0/1/1/1/0/1/0/0": "5.5",
       "0/0/6/0/1/1/1/0/1/0/1": "270",
       "0/0/6/0/1/1/1/0/1/0/2": "74 – 75",
-      "0/0/6/0/1/1/1/0/1/0/3": "15.5 – 16.0"
+      "0/0/6/0/1/1/1/0/1/0/3": "15.5 – 16.0",
+      "0/0/3/0/1/3/1/1/0": "5.5",
+      "0/0/3/0/1/3/1/1/6": "8.5",
+      "0/0/3/0/1/3/1/1/7": "9.0",
+      "0/0/5/0": "[03]Textured • Extra-Long • High-SensitivitySpecialty Gloves",
+      "0/0/6/0/1/1": "Physical DimensionSizeMin. Length (mm)Palm Width (mm)Weight ",
+      "0/0/6/0/1/5/2/1": "20 boxes × 25 pairs = 500 pairs per carton",
+      "0/0/7/0/1/1": "Physical DimensionSizePalm Width (mm)Weight / Glove (g) — Po"
     },
     "order": {}
   },
