@@ -1,5 +1,5 @@
 // Saves edits as one commit on GitHub; the hosting then rebuilds the site by itself.
-import { CONFLICT, EDITS_FILE, HttpError, gitSha, toFile } from './editor-core.mjs';
+import { CONFLICT, EDITS_FILE, HttpError, KEYS_FILE, gitSha, toFile } from './editor-core.mjs';
 
 // a key is often pasted with a space, a line break, quotes or its name in front
 const cleanKey = (v) => String(v ?? '').replace(/[\s"'`]/g, '').replace(/^(GITHUB_TOKEN=|Bearer)/i, '');
@@ -31,13 +31,35 @@ export function githubStore({ token: rawToken, repo, branch = 'main', api = 'htt
       throw new HttpError(502, keyProblem(r.status, token));
     throw Object.assign(new HttpError(502, 'GitHub could not save the change. Please try again'), { github: r.status });
   };
+  const readJson = async (file, ref) => {
+    const f = await gh('GET', `/contents/${file}?ref=${ref}`);
+    return { json: JSON.parse(Buffer.from(f.content, 'base64').toString('utf8')), sha: f.sha };
+  };
   const read = async (ref) => {
-    const f = await gh('GET', `/contents/${EDITS_FILE}?ref=${ref}`);
-    return { edits: JSON.parse(Buffer.from(f.content, 'base64').toString('utf8')), version: f.sha };
+    const { json, sha } = await readJson(EDITS_FILE, ref);
+    return { edits: json, version: sha };
+  };
+  // fingerprint login is open to everybody, so do not ask GitHub again for every single try
+  let known = { list: [], until: 0 };
+  const remember = (list) => {
+    known = { list, until: Date.now() + 5000 };
+    return list;
   };
 
   return {
     load: () => read(branch),
+    keys: async () => (known.until > Date.now() ? known.list : remember((await readJson(KEYS_FILE, branch)).json)),
+    async changeKeys(change) {
+      const { json, sha } = await readJson(KEYS_FILE, branch);
+      const list = change(json);
+      await gh('PUT', `/contents/${KEYS_FILE}`, {
+        message: 'Update fingerprint devices of the page editor',
+        content: Buffer.from(toFile(list)).toString('base64'),
+        sha,
+        branch,
+      });
+      return remember(list);
+    },
     image: async (_path, buf) => (await gh('POST', '/git/blobs', { content: buf.toString('base64'), encoding: 'base64' })).sha,
     async commit(edits, version, images) {
       const content = toFile(edits);

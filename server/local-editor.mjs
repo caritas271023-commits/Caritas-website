@@ -14,8 +14,16 @@ function fileStore(root) {
     const text = await readFile(file, 'utf8');
     return { edits: JSON.parse(text), version: gitSha(text) };
   };
+  const keysFile = path.join(root, '.passkeys.local.json'); // devices of this computer only, not uploaded
+  const keys = async () => JSON.parse(await readFile(keysFile, 'utf8').catch(() => '[]'));
   return {
     load: read,
+    keys,
+    async changeKeys(change) {
+      const list = change(await keys());
+      await writeFile(keysFile, toFile(list));
+      return list;
+    },
     async image(p, buf) {
       const to = path.join(root, 'public', p);
       await mkdir(path.dirname(to), { recursive: true });

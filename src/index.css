@@ -149,3 +149,16 @@ html.lenis-stopped { overflow: hidden; }
 .site-editing .animate-marquee { animation-play-state: paused; }
 /* parts that normally fade in while scrolling are always visible in the editor */
 .site-editing :is([data-reveal], .hero-figure, .hero-fade, .pb-fade, .spec-num, .process-dot, .process-text) { opacity: 1 !important; }
+
+/* Adding a fingerprint: the print fills up while the device reads the finger */
+.fp-fill { animation: fp-fill 2.2s ease-in-out infinite alternate; }
+.fp-line { animation: fp-line 2.2s ease-in-out infinite alternate; }
+.fp-ring { animation: fp-ring 1.8s ease-out infinite; }
+.fp-tick { transform: scale(0); transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.35s; }
+.fp-done .fp-fill { animation: fp-full 0.6s ease-out forwards; }
+.fp-done .fp-line, .fp-done .fp-ring { animation: none; opacity: 0; }
+.fp-done .fp-tick { transform: scale(1); }
+@keyframes fp-fill { from { clip-path: inset(92% 0 0 0); } to { clip-path: inset(12% 0 0 0); } }
+@keyframes fp-line { from { top: 92%; } to { top: 12%; } }
+@keyframes fp-ring { from { transform: scale(0.85); opacity: 0.7; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes fp-full { from { clip-path: inset(70% 0 0 0); } to { clip-path: inset(0); } }

@@ -9,3 +9,4 @@ src/data/*.tmp
 blender/
 *.xlsx
 .vercel/
+.passkeys.local.json

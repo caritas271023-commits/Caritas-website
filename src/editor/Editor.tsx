@@ -8,6 +8,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  Fingerprint,
   ImageUp,
   Link2,
   LogOut,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { call } from './api';
 import { emptyEdits, previews, type PageEdits, type PageModel, type SiteEdits, type TextUnit, fitName } from './pageEdits';
+import { FingerprintDialog } from './FingerprintDialog';
 import { PhotoDialog } from './PhotoDialog';
 import { copy, type Session } from './SiteEditor';
 
@@ -67,6 +69,8 @@ export default function Editor({ session, draft, models, round, redraw, onExit }
   const [note, setNote] = useState<{ text: string; bad?: boolean } | null>(null);
   const [selected, setSelected] = useState<Target | null>(null);
   const [photo, setPhoto] = useState<Target | null>(null);
+  const [devices, setDevices] = useState(false);
+  const closeDevices = useCallback(() => setDevices(false), []);
   const [linkText, setLinkText] = useState<string | null>(null);
 
   const refresh = useCallback(() => {
@@ -414,6 +418,9 @@ export default function Editor({ session, draft, models, round, redraw, onExit }
         >
           <RotateCcw className="h-4 w-4" /> Reset page
         </button>
+        <button type="button" onClick={() => setDevices(true)} disabled={!!busy} className={`${btn} text-white/70 hover:bg-white/10`} aria-label="Fingerprints" title="Fingerprints">
+          <Fingerprint className="h-4 w-4" /> <span className="hidden xl:inline">Fingerprint</span>
+        </button>
         <button type="button" onClick={exit} disabled={!!busy} className={`${btn} bg-white/10 hover:bg-white/20`}>
           <LogOut className="h-4 w-4" /> Exit
         </button>
@@ -502,6 +509,7 @@ export default function Editor({ session, draft, models, round, redraw, onExit }
         </div>
       )}
 
+      {devices && <FingerprintDialog token={session.token} onClose={closeDevices} />}
       {photo && photoAt && (
         <PhotoDialog
           el={photoAt.el}

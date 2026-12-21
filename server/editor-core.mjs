@@ -1,6 +1,7 @@
 // Page editor, server side. Shared by the live site (api/editor.js -> GitHub) and by `npm run dev` (-> local files).
 // The password and the GitHub token live only in environment variables, never in the code: this repository is public.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { checkLogin, hostName, newChallenge, readNewKey } from './passkeys.mjs';
 
 const SESSION_MS = 12 * 60 * 60 * 1000;
 const DATA_URL = /^data:image\/(webp|png|jpeg);base64,([A-Za-z0-9+/]+=*)$/;
@@ -8,6 +9,8 @@ const IMAGE_PATH = /^\/images\/edited\/[0-9a-f]{16}\.(webp|png|jpg)$/;
 const SAFE_LINK = /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i;
 
 export const EDITS_FILE = 'src/data/siteEdits.json';
+export const KEYS_FILE = 'server/passkeys.json';
+const MAX_DEVICES = 20;
 export const toFile = (edits) => `${JSON.stringify(edits, null, 2)}\n`;
 export const gitSha = (text) => createHash('sha1').update(`blob ${Buffer.byteLength(text)}\0${text}`).digest('hex');
 
@@ -50,7 +53,10 @@ const same = (a, b) => {
   return timingSafeEqual(h(a), h(b));
 };
 
-/** store: { load(): {edits, version}, image(path, buffer): blobId, commit(edits, version, images): version } */
+/**
+ * store: { load(): {edits, version}, image(path, buffer): blobId, commit(edits, version, images): version,
+ *          keys(): device[], changeKeys(fn): device[] }
+ */
 export function editorApi({ password, secret, store }) {
   // the password is part of the key, so changing it signs everybody out
   const sign = (exp) => createHmac('sha256', `${secret}:${password}`).update(String(exp)).digest('hex');
@@ -59,14 +65,45 @@ export function editorApi({ password, secret, store }) {
     if (!mac || !(Number(exp) > Date.now()) || !same(mac, sign(exp))) throw new HttpError(401, 'Please log in again');
   };
 
+  const session = async () => {
+    const exp = Date.now() + SESSION_MS;
+    return { token: `${exp}.${sign(exp)}`, ...(await store.load()) };
+  };
+  const devices = (list, host) => ({
+    devices: list.filter((k) => k.site === hostName(host)).map(({ id, name, device, added }) => ({ id, name, device, added })),
+  });
+
   const actions = {
     async login(b) {
       if (!same(b.password ?? '', password)) {
         await new Promise((r) => setTimeout(r, 1000)); // slows down guessing
         throw new HttpError(401, 'Wrong password');
       }
-      const exp = Date.now() + SESSION_MS;
-      return { token: `${exp}.${sign(exp)}`, ...(await store.load()) };
+      return session();
+    },
+    async challenge() {
+      return { challenge: newChallenge(sign) };
+    },
+    async fingerprint(b, host) {
+      const stored = (await store.keys()).find((k) => k.id === b.id);
+      if (!stored) throw new HttpError(401, 'This device is not added yet. Log in with the password first');
+      if (!checkLogin(b, stored, host, sign, same)) throw new HttpError(401, 'Fingerprint login did not work. Please try again');
+      return session();
+    },
+    async devices(_b, host) {
+      return devices(await store.keys(), host);
+    },
+    async addDevice(b, host) {
+      const key = readNewKey(b, host, sign, same);
+      if (!key) throw new HttpError(400, 'This device could not be added. Please try again');
+      const list = await store.changeKeys((now) => {
+        if (now.length >= MAX_DEVICES) throw new HttpError(400, 'Too many devices. Please remove an old one first');
+        return [...now.filter((k) => k.id !== key.id), key];
+      });
+      return devices(list, host);
+    },
+    async removeDevice(b, host) {
+      return devices(await store.changeKeys((now) => now.filter((k) => k.id !== b.id)), host);
     },
     async image(b) {
       const m = DATA_URL.exec(b.data ?? '');
@@ -85,6 +122,8 @@ export function editorApi({ password, secret, store }) {
     },
   };
 
+  const OPEN = ['login', 'challenge', 'fingerprint']; // everything else needs a login first
+
   return async ({ method, origin, host, token, body }) => {
     try {
       if (!password || !secret) throw new HttpError(503, 'The editor is not set up yet: EDITOR_PASSWORD or GITHUB_TOKEN is missing on the server');
@@ -96,8 +135,8 @@ export function editorApi({ password, secret, store }) {
       }
       if (method !== 'POST' || !sameSite || !isObj(body)) throw new HttpError(403, 'Not allowed');
       if (!Object.hasOwn(actions, body.action)) throw new HttpError(400, 'Unknown request');
-      if (body.action !== 'login') check(token);
-      return { status: 200, body: await actions[body.action](body) };
+      if (!OPEN.includes(body.action)) check(token);
+      return { status: 200, body: await actions[body.action](body, host) };
     } catch (e) {
       if (e instanceof HttpError) return { status: e.status, body: { error: e.message } };
       console.error('[editor]', e);
