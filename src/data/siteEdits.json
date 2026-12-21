@@ -260,6 +260,10 @@
       "0/0/3/0/1/2/1/2:0": {
         "from": "Purpose-built latex gloves for procedures that ask for more grip, more reach or a finer sense of touch.",
         "to": "Powder-Free Nitrile Examination Gloves offer a comfortable fit, flexibility and reliable protection. Made from synthetic nitrile rubber. Suitable for medical examinations, healthcare facilities, laboratories and various professional applications. The powder-free design supports clean handling and reduces powder-related contamination."
+      },
+      "0/0/0/4/0/0:0": {
+        "from": "Made in Mehsana, Gujarat — India",
+        "to": "Made in — India"
       }
     },
     "images": {
@@ -286,7 +290,9 @@
       "0/0/10/0/0/0/0/1": "What Our Clients Say",
       "0/0/10/0/0/0/1/0/0": "Website Plan ke hisaab se yeh data brochure mein nahi hai — ",
       "0/0/10/0/0/0/0/0/2": "Customer Feedback",
-      "0/0/10/0/0/0/0/0/0": "[08]"
+      "0/0/10/0/0/0/0/0/0": "[08]",
+      "0/0/0/0/0/0/2/3/1": "CarisafeSterile LatexSurgical Gloves",
+      "0/0/0/0/0/0/2/3/0": "[ Our product ]"
     },
     "order": {}
   },
