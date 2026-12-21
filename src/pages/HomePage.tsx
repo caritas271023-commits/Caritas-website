@@ -24,8 +24,6 @@ import { Img } from '../components/Img';
 import { OrScene } from '../components/OrScene';
 import { FactoryScroll } from '../components/FactoryScroll';
 
-// screen position of the surgeon's gloved hands in the OR frames (from blender/or.py points.json)
-const OR_GLOVES = { x: 0.532, y: 0.547 };
 import { Container, Label, Marquee, MissingNote, SectionHead, btnOutline, btnPrimary, useReveal } from '../components/ui';
 import {
   CERTIFICATIONS,
@@ -37,6 +35,12 @@ import {
 } from '../data/siteData';
 
 const HERO_PRODUCT = 'Carisafe';
+
+// operating theatre film (blender/or2.py); `gloves` comes from points.json and tells the arrow where to point
+const THEATRE = {
+  wide: { still: '/renders/theatre/wide.webp', film: '/renders/theatre/wide.mp4', width: 1600, height: 900, gloves: { x: 0.543, y: 0.53 }, focusX: 0.58 },
+  tall: { still: '/renders/theatre/tall.webp', film: '/renders/theatre/tall.mp4', width: 1080, height: 1440, gloves: { x: 0.56, y: 0.516 }, focusX: 0.5 },
+};
 
 const PROCESS = [
   { step: '01', label: 'Raw Material', icon: Layers, note: 'Latex & chemicals checked on arrival' },
@@ -155,19 +159,18 @@ export function HomePage() {
   return (
     <div ref={pageRef}>
       {/* ================= HERO ================= */}
-      <section className="hero hero-field relative h-[100svh] min-h-[38rem] max-h-[75rem] overflow-hidden">
+      <section className="hero relative bg-[#cfe2df] h-[100svh] min-h-[38rem] max-h-[75rem] overflow-hidden">
         {/* Operating theatre (Blender loop): surgeon in Carisafe gloves, nurses, draped patient */}
         <div className="hero-figure absolute inset-0 will-change-transform">
           <div className="hero-figure-inner absolute -inset-[3%] will-change-transform">
             <OrScene
-              aspect={16 / 9}
-              target={OR_GLOVES}
+              {...THEATRE}
               alt="Surgeon operating on a patient wearing Carisafe sterile latex surgical gloves, with two scrub nurses"
             />
           </div>
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#19c27a]/60 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#eaf3f1]/85 via-[#eaf3f1]/45 to-transparent" />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b8a52] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#cfe2df]/80 to-transparent" />
 
         {/* Product name */}
         <div className="hero-title pointer-events-none absolute inset-x-0 bottom-20 px-3 text-center text-ink sm:bottom-[3.75rem]">

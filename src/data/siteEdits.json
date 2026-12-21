@@ -93,6 +93,10 @@
       "0/0/10/0/0/0/0/1:0": {
         "from": "What Our Clients Say",
         "to": "What Ou Clients Say"
+      },
+      "0/0/3/0/1/1/0/1:0": {
+        "from": "Carisafe / Onsafe",
+        "to": "Carisafe"
       }
     },
     "images": {
@@ -121,7 +125,8 @@
       "0/0/10/0/0/0/0/1": "What Our Clients Say",
       "0/0/10/0/0/0/1/0/0": "Website Plan ke hisaab se yeh data brochure mein nahi hai — ",
       "0/0/10/0/0/0/0/0/2": "Customer Feedback",
-      "0/0/10/0/0/0/0/0/0": "[08]"
+      "0/0/10/0/0/0/0/0/0": "[08]",
+      "0/0/3/0/1/2": "03Carisafe / OnsafeTextured • Extra-Long • High-SensitivityS"
     },
     "order": {}
   },
@@ -186,6 +191,66 @@
     "links": {},
     "dups": [],
     "hidden": {},
+    "order": {}
+  },
+  "/about": {
+    "texts": {
+      "0/0/0/0/1/0/1:0": {
+        "from": "We are a specialised manufacturer of high-quality latex surgical and examination gloves, available in both powdered and powder-free variants. Our purpose is simple: to deliver reliable hand protection that lets healthcare professionals work with confidence and keeps patients safe. Every glove we make carries that responsibility.",
+        "to": "Caritas Safety Products Pvt. Ltd. is an India-based manufacturer committed to producing dependable medical gloves for healthcare markets worldwide. With a focused approach to Latex Surgical Glove manufacturing, we combine production expertise, process control and a commitment to consistent quality. Our manufacturing philosophy is built around precision, responsibility and continuous improvement. From raw material selection to finished product inspection, we place importance on every stage of production to ensure that our gloves meet the expectations of healthcare professionals, distributors and international buyers. At Caritas, we believe that quality is not just a manufacturing standard; it is a responsibility we carry with every product we deliver."
+      },
+      "0/0/1/0/0/2/2:0": {
+        "from": "We manufacture surgical latex gloves (powdered and powder-free), latex examination gloves, and nitrile examination gloves tailored for hospitals, clinics, laboratories, dental practices, and medical distributors across domestic and international markets.",
+        "to": "Caritas was founded with a clear vision: to build a specialised manufacturing company focused on quality, reliability and the evolving needs of the healthcare industry. What began as an ambition to contribute to the medical consumables sector has grown into a focused manufacturing operation dedicated to latex surgical and examination gloves. We believe that dependable products are built through strong manufacturing practices, attention to detail and an uncompromising approach to quality. As we continue to grow, our focus remains on strengthening our manufacturing capabilities, improving processes and building lasting relationships with customers and partners across domestic and international markets. Our journey is driven by a simple belief: \"Every pair of gloves we manufacture represents a commitment to protection, trust and responsibility.\" This is the foundation on which Caritas continues to build its future."
+      },
+      "0/0/1/0/1/0/1/0/1/1:0": {
+        "from": "Carisafe · Onsafe",
+        "to": "Carisafe · Carisafe Robust"
+      },
+      "0/0/2/0/0/3:0": {
+        "from": "Our purpose is simple: to deliver reliable hand protection that lets healthcare professionals work with confidence and keeps patients safe.",
+        "to": "Our purpose is simple: to deliver reliable hand proection that lets healthcare professionals work with confidence and keeps patients safe."
+      },
+      "0/0/2/0/0/2:0": {
+        "from": "To manufacture safe, comfortable and consistent medical gloves, and to deliver them reliably to every healthcare professional who depends on them.",
+        "to": "To manufacture dependable Medical Gloves through quality-driven processes, ensuring protection, comfort and confidence in every pair."
+      },
+      "0/0/2/0/1/2:0": {
+        "from": "We aim to grow our presence across domestic and international markets, becoming a trusted name in medical-grade hand protection.",
+        "to": "To become a trusted global name in medical glove manufacturing through innovation, consistent quality and lasting customer relationships."
+      },
+      "0/0/4/0/1/0/1:0": {
+        "from": "Built for Healthcare",
+        "to": "SPECIALISED LATEX MANUFACTURING"
+      },
+      "0/0/4/0/1/0/2:0": {
+        "from": "Our gloves are designed around the needs of the people who depend on them most: surgeons, clinicians and care teams. Each pair supports their work and protects lives.",
+        "to": "Our dedicated focus on latex surgical and examination gloves allows us to concentrate on product quality, manufacturing precision and consistency."
+      },
+      "0/0/4/0/1/1/1:0": {
+        "from": "Modern Manufacturing, Consistent Results",
+        "to": "QUALITY AT EVERY STAGE"
+      },
+      "0/0/4/0/1/1/2:0": {
+        "from": "Our facility combines contemporary infrastructure with advanced production technology, ensuring uniform quality, efficient output and dependable performance in every batch.",
+        "to": "From raw material selection to final inspection, we emphasise process control and attention to detail to deliver dependable products batch after batch."
+      },
+      "0/0/4/0/1/2/1:0": {
+        "from": "A Complete Range for Every Requirement",
+        "to": "SOLUTIONS FOR DIVERSE MARKETS"
+      },
+      "0/0/4/0/1/2/2:0": {
+        "from": "Surgical and examination gloves in multiple sizes, in powdered and powder-free options, serve hospitals, clinics, laboratories and the wider medical industry.",
+        "to": "With powdered and powder-free variants across surgical and examination gloves, we cater to the varied requirements of distributors, healthcare providers and international buyers."
+      }
+    },
+    "images": {},
+    "links": {},
+    "dups": [],
+    "hidden": {
+      "0/0/2/0/0/3": "Our purpose is simple: to deliver reliable hand protection t",
+      "0/0/2/0/1/3": "We keep investing in technology, process optimisation and ma"
+    },
     "order": {}
   }
 }
