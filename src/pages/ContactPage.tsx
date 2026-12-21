@@ -9,7 +9,6 @@ import {
   MessageCircle,
   Phone,
   Send,
-  Share2,
 } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
 import { Container, Label, SectionHead, btnPrimary } from '../components/ui';
@@ -140,41 +139,22 @@ export function ContactPage() {
               Chat Directly on WhatsApp
             </a>
 
-            {/* Business hours (optional) */}
-            <div className="mt-6 rounded-2xl border border-red-200 bg-red-50/60 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-red-700">
-                <Clock className="h-4 w-4" />
+            {/* Business hours */}
+            <div className="mt-6 rounded-2xl border border-line bg-white p-5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-ink">
+                <Clock className="h-4 w-4 text-brand-600" />
                 Business Hours
               </div>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-red-700">
-                Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha working days aur
-                office/factory timings (e.g. Mon–Sat, 9:30 AM – 6:30 PM) aani chahiye.
-              </p>
-            </div>
-
-            {/* Social links (optional) */}
-            <div className="mt-4 rounded-2xl border border-red-200 bg-red-50/60 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-red-700">
-                <Share2 className="h-4 w-4" />
-                Social Links
-              </div>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-red-700">
-                Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha LinkedIn, Facebook,
-                Instagram aur IndiaMART profile links aani chahiye.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {['LinkedIn', 'Facebook', 'Instagram', 'IndiaMART'].map((soc) => (
-                  <a
-                    key={soc}
-                    href="#social-placeholder"
-                    onClick={(e) => e.preventDefault()}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:border-red-400"
-                  >
-                    Yaha {soc} Link aayega
-                    <ExternalLink className="h-3 w-3 text-red-400" />
-                  </a>
-                ))}
-              </div>
+              <dl className="mt-3 space-y-2 text-sm leading-relaxed">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-ink/65">Manufacturing</dt>
+                  <dd className="text-right font-semibold text-ink">Open 24 hours</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-ink/65">Calling time</dt>
+                  <dd className="text-right font-semibold text-ink">10:00 AM – 7:00 PM</dd>
+                </div>
+              </dl>
             </div>
           </div>
 
