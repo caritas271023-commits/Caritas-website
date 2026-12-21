@@ -163,7 +163,10 @@
       "0/0/6/0/1/5/2/1": "20 boxes × 25 pairs = 500 pairs per carton",
       "0/0/7/0/1/1": "Physical DimensionSizePalm Width (mm)Weight / Glove (g) — Po",
       "0/0/8/0/1/0/1/5": "Specialty — Extra-Long Gloves6.5 / 7.5 / 8.5400 mm / 480 mm0",
-      "0/0/8/0/1/0/1/6": "Specialty — High-Sensitivity Gloves5.5 – 9.0270 – 285 mm0.14"
+      "0/0/8/0/1/0/1/6": "Specialty — High-Sensitivity Gloves5.5 – 9.0270 – 285 mm0.14",
+      "0/0/8/0/0/0": "[05]Technical SpecificationsProduct Details TableSizes, leng",
+      "0/0/8/0": "[05]Technical SpecificationsProduct Details TableSizes, leng",
+      "0/0/9": "Packaging InformationAuto Walleting & Outer WalletingApprove"
     },
     "order": {}
   },
