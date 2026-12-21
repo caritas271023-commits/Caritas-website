@@ -129,13 +129,36 @@
     "texts": {
       "0/0/0/0/0:1": {
         "from": "Safety Products",
-        "to": "Safety Products PVT. LTD."
+        "to": ""
+      },
+      "0/0/0/1/0/2/2/1:0": {
+        "from": "Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha Company CIN Number aana chahiye",
+        "to": "U32509GJ2023PTC144963"
+      },
+      "0/0/0/1/0/1:0": {
+        "from": "Caritas Safety Products Private Limited — Specialized manufacturer of sterile latex surgical gloves, examination gloves, and nitrile gloves.",
+        "to": "Caritas Safety Products Private Limited — Specialized manufacturer of Latex Surgical Gloves & Latex Examination Gloves."
+      },
+      "0/0/0/0/0/0:0": {
+        "from": "Caritas",
+        "to": "US."
+      },
+      "0/0/0/1/2/1/0/0:0": {
+        "from": "Factory Address",
+        "to": "Factory & Office Address."
+      },
+      "0/0/0/1/3/1/2/1:0": {
+        "from": "+91 97230 16888",
+        "to": "91 97230 16888"
       }
     },
     "images": {},
     "links": {},
     "dups": [],
-    "hidden": {},
+    "hidden": {
+      "0/0/0/1/3/1/2/1": "+91 97230 16888Registered Office",
+      "0/0/0/1/3/1/2/0": ""
+    },
     "order": {}
   },
   "nav": {
