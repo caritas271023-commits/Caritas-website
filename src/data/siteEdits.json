@@ -81,6 +81,18 @@
       "0/0/8/0/0/0/1/0/0:0": {
         "from": "In healthcare, trust must be earned and verified. Our certifications show that every stage of our manufacturing meets recognised quality and regulatory requirements. Our quality system is certified to ISO 13485 for medical devices, our sterile surgical gloves carry the BIS licence under IS 13422, and our manufacturing licence is issued by CDSCO. Independent audits keep these approvals current, so hospitals, tenders and distributors can buy from us with confidence.",
         "to": "In healthcare, trust must be earned and verified. Our certifications show that every stage of our manufacturing meets recognised quality and regulatory requirements. Our quality system is certified to ISO 13485 for medical devices, our Sterile Surgical Gloves carry the BIS licence under IS 13422, and our manufacturing licence is issued by CDSCO. Independent audits keep these approvals current, so hospitals, tenders and distributors can buy from us with confidence."
+      },
+      "0/0/9/0/1/2/0:0": {
+        "from": "XXX+",
+        "to": "50+"
+      },
+      "0/0/9/0/1/2/2:0": {
+        "from": "Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha Total Customers count aayega",
+        "to": "DOMESTIC AND INTERNATIONAL"
+      },
+      "0/0/10/0/0/0/0/1:0": {
+        "from": "What Our Clients Say",
+        "to": "What Ou Clients Say"
       }
     },
     "images": {
@@ -102,8 +114,28 @@
       "0/0/3/0/1/2/1/1": "Specialty Gloves",
       "0/0/3/0/1/2/1/0": "Textured • Extra-Long • High-Sensitivity",
       "0/0/3/0/1/2/1/3": "Enquire Now",
-      "0/0/3/0/1/2/1": "Textured • Extra-Long • High-SensitivitySpecialty GlovesPurp"
+      "0/0/3/0/1/2/1": "Textured • Extra-Long • High-SensitivitySpecialty GlovesPurp",
+      "0/0/10/0/1/0": "Website Plan ke hisaab se yeh data brochure mein nahi hai — ",
+      "0/0/10/0/1/1": "Website Plan ke hisaab se yeh data brochure mein nahi hai — ",
+      "0/0/10/0/1/2": "Website Plan ke hisaab se yeh data brochure mein nahi hai — ",
+      "0/0/10/0/0/0/0/1": "What Our Clients Say",
+      "0/0/10/0/0/0/1/0/0": "Website Plan ke hisaab se yeh data brochure mein nahi hai — ",
+      "0/0/10/0/0/0/0/0/2": "Customer Feedback",
+      "0/0/10/0/0/0/0/0/0": "[08]"
     },
+    "order": {}
+  },
+  "footer": {
+    "texts": {
+      "0/0/0/0/0:1": {
+        "from": "Safety Products",
+        "to": "Safety Products PVT. LTD."
+      }
+    },
+    "images": {},
+    "links": {},
+    "dups": [],
+    "hidden": {},
     "order": {}
   }
 }
