@@ -23,7 +23,12 @@
         "to": "Carisafe & Carisafe Robust"
       }
     },
-    "images": {},
+    "images": {
+      "0/0/3/0/1/0/0/2": {
+        "from": "/renders/glove-surgical.webp",
+        "to": "/images/edited/c2dbb89008888ca5.webp"
+      }
+    },
     "links": {},
     "dups": [],
     "hidden": {
