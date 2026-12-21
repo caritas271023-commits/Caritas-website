@@ -86,20 +86,22 @@ const FILES = {
 
 /** the big photo at the top of each page is asked for first; `sizes` is the same as on the page (src/components/PageBanner.tsx) */
 const TOP_PHOTO = {
-  '/': ['/renders/or/001.webp'],
+  '/': ['/renders/theatre/wide.webp'],
   '/about': ['/images/cover-page-photo.jpeg', '(min-width: 1024px) 40vw, 92vw'],
   '/products': ['/renders/glove-surgical.webp', '(min-width: 1024px) 25vw, 55vw'],
   '/quality': ['/images/machine-1.jpeg', '(min-width: 1024px) 40vw, 92vw'],
 };
 function preload(route, files) {
   const [src, sizes] = TOP_PHOTO[route] ?? [];
+  // upright screens show their own picture of the operating theatre (src/components/OrScene.tsx)
+  const upright = route === '/' ? '\n    <link rel="preload" as="image" href="/renders/theatre/tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />' : '';
   if (!src) return '';
   // a photo changed in the page editor is not on the page any more
   const edits = JSON.parse(readFileSync(new URL('../src/data/siteEdits.json', import.meta.url), 'utf8'));
   if (Object.values(edits[route]?.images ?? {}).some((e) => e.from === src && e.to !== src)) return '';
   const small = new RegExp(`^assets/photos/${path.parse(src).name}-(\\d+)-[0-9a-f]{8}\\.webp$`);
   const set = sizes ? files.map((f) => small.exec(f)).filter(Boolean).map((m) => `/${m[0]} ${m[1]}w`) : [];
-  return `<link rel="preload" as="image" href="${src}"${set.length ? ` imagesrcset="${set.join(', ')}" imagesizes="${sizes}"` : ''} fetchpriority="high" />`;
+  return `<link rel="preload" as="image" href="${src}"${set.length ? ` imagesrcset="${set.join(', ')}" imagesizes="${sizes}"` : ''} fetchpriority="high" />${upright}`;
 }
 
 const head = (r, chunk, files = []) => `<title>${esc(r.title)}</title>

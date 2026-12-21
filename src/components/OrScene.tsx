@@ -116,7 +116,7 @@ export function OrScene({ wide, tall, alt }: Props) {
         <span className="absolute -left-1.5 -top-1.5 block h-3 w-3 rounded-full bg-white shadow-[0_0_0_4px_rgba(3,30,19,0.25)]" />
         {upright ? (
           // tablets and phones: the label stands on the drape under the hands, so it covers nobody
-          <svg className="or-arrow absolute left-1/2 top-3 h-16 w-6 -translate-x-1/2 overflow-visible" viewBox="0 0 24 64" fill="none" aria-hidden>
+          <svg className="or-arrow !origin-bottom absolute left-1/2 top-3 h-16 w-6 -translate-x-1/2 overflow-visible" viewBox="0 0 24 64" fill="none" aria-hidden>
             <path d="M12 62 L12 6" stroke="#07140f" strokeOpacity="0.45" strokeWidth="9" strokeLinecap="round" className="or-arrow-line" />
             <path d="M12 62 L12 6" stroke="white" strokeWidth="4" strokeLinecap="round" className="or-arrow-line" />
             <path d="M3 16 L12 4 L21 16" stroke="#07140f" strokeOpacity="0.45" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" className="or-arrow-head" />
