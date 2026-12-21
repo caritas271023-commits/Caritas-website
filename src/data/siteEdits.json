@@ -426,7 +426,16 @@
     "order": {}
   },
   "/quality": {
-    "texts": {},
+    "texts": {
+      "0/0/3/0/1/0/2/0/1:0": {
+        "from": "0.14–0.19 mm",
+        "to": "0.14–0.17 mm"
+      },
+      "0/0/3/0/1/0/3/0/1:0": {
+        "from": "27 MPa min.",
+        "to": "25 MPa min."
+      }
+    },
     "images": {
       "0/0/2/0/1/0/2/0": {
         "from": "",
@@ -435,11 +444,23 @@
       "0/0/2/0/1/1/2/0": {
         "from": "",
         "to": "/images/edited/0377fb610a30c36e.webp"
+      },
+      "0/0/5/0/1/7": {
+        "from": "",
+        "to": "/images/edited/0397ce191be96a6c.webp"
       }
     },
     "links": {},
     "dups": [],
-    "hidden": {},
+    "hidden": {
+      "0/0/3/0/1/0/4": "T-05< 150 µg/dm²Protein ContentExtractable latex protein kep",
+      "0/0/3/0/1/0/5": "T-06< 15 mg/dm²Powder AmountPowder content on powdered glove",
+      "0/0/4/0/1/3": "ENWebsite Plan ke hisaab se yeh data brochure mein nahi hai ",
+      "0/0/4/0/1/2/1": "ASTM D 3577 is the standard specification for rubber surgica",
+      "0/0/4/0/1/2/0": "ASTM",
+      "0/0/4/0/0/0/0/1": "Standards We Follow",
+      "0/0/4/0/1": "ISOSupported by relevant certifications and licences, includ"
+    },
     "order": {}
   }
 }
