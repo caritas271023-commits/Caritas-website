@@ -21,18 +21,72 @@
       "0/0/2/0/1/2/2/1:0": {
         "from": "Carisafe · Onsafe",
         "to": "Carisafe & Carisafe Robust"
+      },
+      "0/0/3/0/1/0/1/2:0": {
+        "from": "Anatomically shaped sterile latex surgical gloves designed for surgeons, clinicians, and care teams in powdered and powder-free options.",
+        "to": "Anatomically shaped Sterile Latex Surgical Gloves designed for surgeons, clinicians, and care teams in Powdered and Powder-Free options."
+      },
+      "0/0/3/0/1/1/1/2:0": {
+        "from": "Latex examination gloves in multiple sizes, in powdered and powder-free options, for hospitals, clinics, and laboratories.",
+        "to": "Latex Examination Gloves in multiple sizes, in Powdered and Powder-Free options, for hospitals, clinics, and laboratories."
+      },
+      "0/0/4/0/1/0/0/0:0": {
+        "from": "8",
+        "to": "5"
+      },
+      "0/0/4/0/1/0/1:0": {
+        "from": "From 5.5 to 9.0, anatomic fit",
+        "to": "From 6.0 to 8.0, anatomic fit"
+      },
+      "0/0/4/0/1/1/0/0:0": {
+        "from": "0.19",
+        "to": "0.17"
+      },
+      "0/0/4/0/1/2/0/0:0": {
+        "from": "27",
+        "to": "25"
+      },
+      "0/0/4/0/1/3/0/0:0": {
+        "from": "900",
+        "to": "850"
+      },
+      "0/0/5/0/0/0/2/2/2:0": {
+        "from": "Tensile strength of 27 MPa min. and elongation of 900% min.",
+        "to": "Tensile strength of 25 MPa min. and elongation of 800% min."
+      },
+      "0/0/5/0/0/0/2/3/2:0": {
+        "from": "Anatomic shape and beaded cuff, in eight sizes from 5.5 to 9.0.",
+        "to": "Anatomic shape and beaded cuff, in eight sizes from 6.0 to 8.0."
+      },
+      "0/0/5/0/1/2/1/1:0": {
+        "from": "Surgical and examination gloves in multiple sizes, in powdered and powder-free options, serve hospitals, clinics, laboratories and the wider medical industry.",
+        "to": "Surgical and Examination gloves in multiple sizes, in powdered and powder-free options, serve hospitals, clinics, laboratories and the wider medical industry."
+      },
+      "0/0/7/0/0/0/1/0/0:0": {
+        "from": "From operating theatres to distribution warehouses, our gloves serve every part of healthcare. Surgeons rely on our sterile surgical gloves for long procedures, while doctors, dentists, lab teams and vets use our examination gloves for everyday care. Every glove is made from natural rubber latex at our own plant in Gujarat, checked batch by batch, and packed to reach hospitals, clinics and distributors in steady supply, with a capacity of 100 million gloves a year.",
+        "to": "From operating theatres to distribution warehouses, our gloves serve every part of healthcare. Surgeons & Doctors rely on our Sterile Surgical Gloves for long procedures, dentists, lab teams and vets use our Examination Gloves for everyday care. Every glove is made from Natural Rubber Latex at our own plant in Gujarat, checked batch by batch, and packed to reach hospitals, clinics and distributors in steady supply, with a capacity of 100 million gloves a year."
       }
     },
     "images": {
       "0/0/3/0/1/0/0/2": {
         "from": "/renders/glove-surgical.webp",
-        "to": "/images/edited/c2dbb89008888ca5.webp"
+        "to": "/images/edited/8a7e142010f0828f.webp"
+      },
+      "0/0/3/0/1/1/0/2": {
+        "from": "/renders/glove-exam.webp",
+        "to": "/images/edited/d41073407a87f4e7.webp"
       }
     },
     "links": {},
     "dups": [],
     "hidden": {
-      "0/0/2/0/0/0/1/0/2": "Read More"
+      "0/0/2/0/0/0/1/0/2": "Read More",
+      "0/0/3/0/1/2/0": "03Carisafe / Onsafe",
+      "0/0/3/0/1/2/1/2": "Purpose-built latex gloves for procedures that ask for more ",
+      "0/0/3/0/1/2/1/1": "Specialty Gloves",
+      "0/0/3/0/1/2/1/0": "Textured • Extra-Long • High-Sensitivity",
+      "0/0/3/0/1/2/1/3": "Enquire Now",
+      "0/0/3/0/1/2/1": "Textured • Extra-Long • High-SensitivitySpecialty GlovesPurp"
     },
     "order": {}
   }
