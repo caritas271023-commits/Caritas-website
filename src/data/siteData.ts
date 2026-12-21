@@ -11,7 +11,6 @@ export const COMPANY_INFO = {
   email: 'info@caritassafety.com',
   phones: [
     { label: 'Phone 1', number: '+91 98989 99929', raw: '919898999929' },
-    { label: 'Registered Office', number: '+91 97230 16888', raw: '919723016888' },
     { label: 'Factory Unit', number: '+91 88665 99612', raw: '918866599612' },
   ],
   whatsappNumber: '919898999929',

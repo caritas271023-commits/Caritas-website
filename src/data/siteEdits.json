@@ -312,10 +312,6 @@
         "from": "Factory Address",
         "to": "Factory & Office Address."
       },
-      "0/0/0/1/3/1/2/1:0": {
-        "from": "+91 97230 16888",
-        "to": "91 97230 16888"
-      },
       "0/0/0/1/0/0:0": {
         "from": "Caritas Safety",
         "to": "Caritas Safety products pvt. ltd."
@@ -325,20 +321,11 @@
     "links": {},
     "dups": [],
     "hidden": {
-      "0/0/0/1/3/1/2/1": "+91 97230 16888Registered Office",
-      "0/0/0/1/3/1/2/0": "",
       "0/0/0/1/3/1/1/1/0": "Phone 1",
-      "0/0/0/1/3/1/3/1/0": "Factory Unit",
+      "0/0/0/1/3/1/2/1/0": "Factory Unit",
       "0/0/0/1/0/1": "Caritas Safety Products Private Limited — Specialized manufa"
     },
-    "order": {
-      "0/0/0/1/3/1": [
-        "0/0/0/1/3/1/0",
-        "0/0/0/1/3/1/2",
-        "0/0/0/1/3/1/1",
-        "0/0/0/1/3/1/3"
-      ]
-    }
+    "order": {}
   },
   "nav": {
     "texts": {
