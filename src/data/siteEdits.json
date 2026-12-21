@@ -412,5 +412,18 @@
       "0/0/2/0/1/3": "We keep investing in technology, process optimisation and ma"
     },
     "order": {}
+  },
+  "/quality": {
+    "texts": {},
+    "images": {
+      "0/0/2/0/1/0/2/0": {
+        "from": "",
+        "to": "/images/edited/9ff59eaf52c14b5d.webp"
+      }
+    },
+    "links": {},
+    "dups": [],
+    "hidden": {},
+    "order": {}
   }
 }
