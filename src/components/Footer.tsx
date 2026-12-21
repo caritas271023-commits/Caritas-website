@@ -34,8 +34,9 @@ export function Footer() {
         </div>
 
         <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="font-wide text-lg font-extrabold uppercase text-white">{COMPANY_INFO.shortName}</p>
+          <div className="flex flex-col items-start lg:col-span-4">
+            {/* the logo below already carries the name; kept so that texts saved in the page editor still find their place */}
+            <p className="hidden">{COMPANY_INFO.shortName}</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
               {COMPANY_INFO.name} — Specialized manufacturer of sterile latex surgical gloves, examination gloves, and
               nitrile gloves.
@@ -56,6 +57,15 @@ export function Footer() {
                 </dd>
               </div>
             </dl>
+            {/* shown first; last in the code so the numbering of the page editor does not move */}
+            <img
+              src="/images/caritas-logo.webp"
+              width={640}
+              height={162}
+              loading="lazy"
+              alt="Caritas Safety Products Pvt. Ltd. logo"
+              className="order-first h-14 w-auto max-w-full brightness-0 invert"
+            />
           </div>
 
           <div className="lg:col-span-2">
