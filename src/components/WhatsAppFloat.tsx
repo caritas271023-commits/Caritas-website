@@ -1,17 +1,13 @@
 import { MessageCircle } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { WHATSAPP_QUOTE_URL } from '../data/siteData';
 import { useScrolledPast } from './useScrolledPast';
 
 export function WhatsAppFloat() {
   const visible = useScrolledPast('60vh');
 
-  const url = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-    'Hello Caritas Safety Products Team, I would like to request a quote for latex surgical / examination gloves.'
-  )}`;
-
   return (
     <a
-      href={url}
+      href={WHATSAPP_QUOTE_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp Us: chat with Caritas Safety Products (opens in a new tab)"

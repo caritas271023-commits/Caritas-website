@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
 import { Container, Label, SectionHead, btnPrimary } from '../components/ui';
-import { COMPANY_INFO } from '../data/siteData';
+import { COMPANY_INFO, WHATSAPP_QUOTE_URL } from '../data/siteData';
 
 const fieldClass =
   'w-full rounded-xl border border-ink/15 bg-white px-4 py-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15';
@@ -130,7 +130,7 @@ export function ContactPage() {
             </div>
 
             <a
-              href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
+              href={WHATSAPP_QUOTE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-[#1ebe5d]"

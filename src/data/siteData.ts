@@ -26,6 +26,11 @@ export const COMPANY_INFO = {
     'https://www.google.com/maps?q=23.32666778564453,72.37417602539062&z=15&output=embed',
 };
 
+/** opens a WhatsApp chat with us, with the first message already written */
+export const WHATSAPP_QUOTE_URL = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
+  'Hello Caritas Safety Products Team, I would like to request a quote for latex surgical / examination gloves.'
+)}`;
+
 export const WHAT_SETS_US_APART = [
   {
     title: 'Built for Healthcare',
