@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { CheckCircle2, Download, ExternalLink, Microscope } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
+import { Img } from '../components/Img';
 import { ImagePlaceholder } from '../components/ImagePlaceholder';
 import { Container, Label, MissingNote, Photo, SectionHead, useReveal } from '../components/ui';
 import { BROCHURE_MANUFACTURING_STAGES, CERTIFICATIONS, SEVEN_STEP_PROCESS, SURGICAL_SPEC } from '../data/siteData';
@@ -111,14 +112,14 @@ export function QualityPage() {
                   <span className="font-wide text-6xl font-black leading-none text-brand-500 lg:text-7xl">{s.step}</span>
                 </div>
                 <div className="lg:col-span-5">
-                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink/50">{s.tagline}</p>
+                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink/65">{s.tagline}</p>
                   <h3 className="mt-3 text-3xl font-extrabold uppercase leading-[0.95] text-ink sm:text-4xl">{s.title}</h3>
                   <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink/65">{s.detail}</p>
                 </div>
                 <div className="lg:col-span-5">
                   {s.image ? (
                     <div className="overflow-hidden rounded-3xl">
-                      <img src={s.image} alt={s.title} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-1000 hover:scale-105" />
+                      <Img src={s.image} alt={s.title} sizes="(min-width: 1024px) 38vw, 92vw" className="aspect-[16/10] w-full object-cover transition-transform duration-1000 hover:scale-105" />
                     </div>
                   ) : (
                     <ImagePlaceholder label={s.placeholderText} aspectClass="aspect-[16/10]" />
@@ -151,7 +152,7 @@ export function QualityPage() {
                     <span className="font-wide text-lg font-black text-ink">{t.value}</span>
                   </div>
                   <h3 className="mt-6 text-lg font-extrabold uppercase text-ink">{t.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/60">{t.desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/65">{t.desc}</p>
                 </div>
               ))}
             </div>
@@ -160,7 +161,7 @@ export function QualityPage() {
               <ImagePlaceholder label="Yaha Quality Control Lab Testing ki photo aani chahiye" aspectClass="aspect-[4/3]" />
             </div>
           </div>
-          <p data-reveal className="mt-6 flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-ink/45">
+          <p data-reveal className="mt-6 flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-ink/65">
             <Microscope className="h-4 w-4" /> Values for {SURGICAL_SPEC.title}
           </p>
         </Container>
@@ -190,24 +191,24 @@ export function QualityPage() {
 
                 <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-white/10 py-5 text-xs">
                   <div>
-                    <dt className="font-mono uppercase tracking-wider text-white/40">Licence / Cert No.</dt>
+                    <dt className="font-mono uppercase tracking-wider text-white/65">Licence / Cert No.</dt>
                     <dd className="mt-1 font-mono font-bold text-white">{c.certNumber}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono uppercase tracking-wider text-white/40">Validity / Due</dt>
+                    <dt className="font-mono uppercase tracking-wider text-white/65">Validity / Due</dt>
                     <dd className="mt-1 font-semibold text-brand-300">{c.validUntil}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono uppercase tracking-wider text-white/40">Issued / Registered</dt>
+                    <dt className="font-mono uppercase tracking-wider text-white/65">Issued / Registered</dt>
                     <dd className="mt-1 font-medium text-white/80">{c.issuedDate}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono uppercase tracking-wider text-white/40">Issuing Authority</dt>
+                    <dt className="font-mono uppercase tracking-wider text-white/65">Issuing Authority</dt>
                     <dd className="mt-1 font-medium text-white/80">{c.issuer}</dd>
                   </div>
                 </dl>
 
-                <p className="mt-5 flex-1 text-xs leading-relaxed text-white/45">Scope: {c.scope}</p>
+                <p className="mt-5 flex-1 text-xs leading-relaxed text-white/65">Scope: {c.scope}</p>
 
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
@@ -244,7 +245,7 @@ export function QualityPage() {
             {STANDARDS.map((st) => (
               <div data-reveal key={st.code} className={`p-7 ${st.missing ? 'bg-red-50/70' : 'bg-white'}`}>
                 <p className={`font-wide text-5xl font-black ${st.missing ? 'text-red-500' : 'text-ink'}`}>{st.code}</p>
-                <p className={`mt-6 text-sm leading-relaxed ${st.missing ? 'font-medium text-red-600' : 'text-ink/60'}`}>{st.meaning}</p>
+                <p className={`mt-6 text-sm leading-relaxed ${st.missing ? 'font-medium text-red-600' : 'text-ink/65'}`}>{st.meaning}</p>
               </div>
             ))}
           </div>

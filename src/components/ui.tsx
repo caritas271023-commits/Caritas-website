@@ -1,8 +1,5 @@
 import { ReactNode, RefObject, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { Img } from './Img';
 
 /* ---------- Shared class tokens ---------- */
 
@@ -10,7 +7,7 @@ const btnBase =
   'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300';
 
 export const btnPrimary = `${btnBase} bg-ink text-white hover:bg-brand-600`;
-export const btnGreen = `${btnBase} bg-brand-500 text-white hover:bg-brand-600`;
+export const btnGreen = `${btnBase} bg-brand-600 text-white hover:bg-brand-700`;
 export const btnOutline = `${btnBase} border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white`;
 export const btnOnDark = `${btnBase} border border-white/25 text-white hover:bg-white hover:text-ink`;
 export const btnLight = `${btnBase} bg-white text-ink hover:bg-brand-100`;
@@ -19,18 +16,39 @@ export const btnLight = `${btnBase} bg-white text-ink hover:bg-brand-100`;
 
 export function useReveal(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-        gsap.from(el, {
-          y: 32,
-          opacity: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        });
-      });
-    }, ref);
-    return () => ctx.revert();
+    const root = ref.current;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // the browser tells us when a part comes into view; nothing is measured while scrolling
+    const parts = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const running = new Set<Animation>();
+    const show = (el: HTMLElement) => {
+      io.unobserve(el);
+      const a = el.animate(
+        [
+          { opacity: 0, transform: 'translateY(32px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 800, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+      );
+      running.add(a);
+      a.onfinish = () => running.delete(a);
+      el.style.opacity = '';
+    };
+    const io = new IntersectionObserver(
+      (list) => {
+        for (const e of list) if (e.isIntersecting || e.boundingClientRect.top < 0) show(e.target as HTMLElement);
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    for (const el of parts) {
+      el.style.opacity = '0';
+      io.observe(el);
+    }
+    return () => {
+      io.disconnect();
+      running.forEach((a) => a.cancel());
+      for (const el of parts) el.style.opacity = '';
+    };
   }, [ref]);
 }
 
@@ -143,10 +161,10 @@ export function Photo({
   return (
     <figure className={`group overflow-hidden rounded-2xl bg-ink ${className}`}>
       <div className="relative overflow-hidden">
-        <img
+        <Img
           src={src}
           alt={alt}
-          loading="lazy"
+          sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw"
           className={`${aspect} w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105`}
         />
         {index && (
@@ -193,7 +211,7 @@ export function SpecList({ rows, tone = 'light' }: { rows: [string, string][]; t
     <dl className={`divide-y ${dark ? 'divide-white/10 border-y border-white/10' : 'divide-line border-y border-line'}`}>
       {rows.map(([k, v]) => (
         <div key={k} className="grid grid-cols-5 gap-4 py-3.5">
-          <dt className={`col-span-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] ${dark ? 'text-white/50' : 'text-ink/50'}`}>
+          <dt className={`col-span-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] ${dark ? 'text-white/65' : 'text-ink/65'}`}>
             {k}
           </dt>
           <dd className={`col-span-3 text-sm font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{v}</dd>

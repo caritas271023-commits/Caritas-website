@@ -20,6 +20,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { loaderRemaining } from '../components/Loader';
+import { Img } from '../components/Img';
 import { OrScene } from '../components/OrScene';
 import { FactoryScroll } from '../components/FactoryScroll';
 
@@ -69,7 +70,7 @@ export function HomePage() {
       // Hero intro
       const intro = gsap.timeline({ delay });
       intro
-        .from('.hero-figure', { scale: 1.12, yPercent: 6, opacity: 0, duration: 1.6, ease: 'power3.out' }, 0)
+        .from('.hero-figure', { scale: 1.12, yPercent: 6, duration: 1.6, ease: 'power3.out' }, 0)
         .from('.hero-char', { yPercent: 105, duration: 1.1, ease: 'power4.out', stagger: 0.045 }, 0.15)
         .from('.hero-fade', { y: 16, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, 0.55);
 
@@ -86,6 +87,10 @@ export function HomePage() {
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
       });
 
+    }, pageRef);
+
+    // the parts further down are prepared when the browser has a free moment
+    const later = () => ctx.add(() => {
       // Process line
       const tl = gsap.timeline({ scrollTrigger: { trigger: '.process-list', start: 'top 78%', once: true } });
       tl.fromTo('.process-line-h', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power1.inOut' }, 0)
@@ -102,7 +107,9 @@ export function HomePage() {
         stagger: 0.08,
         scrollTrigger: { trigger: '.spec-grid', start: 'top 82%', once: true },
       });
-    }, pageRef);
+    });
+    const idle = 'requestIdleCallback' in window ? window.requestIdleCallback(later, { timeout: 2000 }) : 0;
+    const timer = idle ? 0 : window.setTimeout(later, 600);
 
     // Subtle mouse parallax on the hero figure
     const fig = pageRef.current?.querySelector<HTMLElement>('.hero-figure-inner');
@@ -115,6 +122,8 @@ export function HomePage() {
     window.addEventListener('mousemove', onMove);
     return () => {
       window.removeEventListener('mousemove', onMove);
+      if (idle) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
       ctx.revert();
     };
   }, []);
@@ -208,7 +217,7 @@ export function HomePage() {
             <SectionHead index="01" label="About Us" title={COMPANY_INFO.tagline}>
               <p className="font-semibold text-ink">{COMPANY_INFO.name}</p>
               <p className="mt-3">{COMPANY_INFO.brochureIntro}</p>
-              <Link to="/about" className={`${btnPrimary} mt-7`}>
+              <Link to="/about" aria-label={`Read More about ${COMPANY_INFO.shortName} Products`} className={`${btnPrimary} mt-7`}>
                 Read More
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -216,7 +225,8 @@ export function HomePage() {
           </div>
 
           <div data-reveal className="relative mt-16 overflow-hidden rounded-3xl">
-            <img
+            <Img
+              sizes="(min-width: 1440px) 84rem, 94vw"
               src="/images/cover-page-photo.jpeg"
               alt="Caritas Safety Products manufacturing plant, Untva, Mehsana"
               className="aspect-[4/3] w-full object-cover sm:aspect-[21/9]"
@@ -263,6 +273,7 @@ export function HomePage() {
               <Link
                 key={p.id}
                 to={`/products#${p.id}`}
+                aria-label={`${p.name}, Enquire Now`}
                 data-reveal
                 className="group relative flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-line transition-shadow hover:shadow-[0_30px_60px_-30px_rgba(7,20,15,0.35)]"
               >
@@ -271,10 +282,10 @@ export function HomePage() {
                   <span className="absolute right-5 top-5 rounded-full bg-white/80 px-3 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-wider text-ink">
                     {p.brand}
                   </span>
-                  <img
+                  <Img
                     src={p.image}
                     alt={p.name}
-                    loading="lazy"
+                    sizes="(min-width: 1024px) 20vw, 60vw"
                     className="h-[86%] w-auto object-contain drop-shadow-[0_25px_30px_rgba(7,20,15,0.35)] transition-transform duration-700 ease-out group-hover:-translate-y-3 group-hover:rotate-[-3deg]"
                   />
                 </div>
@@ -323,7 +334,7 @@ export function HomePage() {
                     {s.unit && <span className="ml-1 text-base font-bold text-brand-400">{s.unit}</span>}
                   </p>
                 </div>
-                <p className="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-white/55">{s.label}</p>
+                <p className="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-white/65">{s.label}</p>
               </div>
             ))}
           </div>
@@ -344,7 +355,7 @@ export function HomePage() {
                       <Check className="h-4 w-4" />
                     </span>
                     <p className="mt-3 text-sm font-bold leading-tight text-ink">{w.title}</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink/55">{w.desc}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink/65">{w.desc}</p>
                   </div>
                 ))}
               </div>
@@ -359,7 +370,7 @@ export function HomePage() {
                   <h3 className="text-2xl font-extrabold uppercase leading-tight tracking-tight text-ink transition-colors group-hover:text-brand-600 sm:text-3xl">
                     {item.title}
                   </h3>
-                  <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink/60">{item.desc}</p>
+                  <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink/65">{item.desc}</p>
                 </div>
               </li>
             ))}
@@ -387,10 +398,10 @@ export function HomePage() {
           </div>
 
           <ol className="process-list relative mt-20 flex flex-col gap-10 lg:grid lg:grid-cols-7 lg:gap-4">
-            <span aria-hidden className="absolute bottom-10 left-8 top-10 w-0.5 bg-line lg:hidden" />
-            <span aria-hidden className="process-line-v absolute bottom-10 left-8 top-10 w-0.5 origin-top bg-brand-500 lg:hidden" />
-            <span aria-hidden className="absolute left-[calc(100%/14)] right-[calc(100%/14)] top-10 hidden h-0.5 bg-line lg:block" />
-            <span aria-hidden className="process-line-h absolute left-[calc(100%/14)] right-[calc(100%/14)] top-10 hidden h-0.5 origin-left bg-brand-500 lg:block" />
+            <li aria-hidden className="absolute bottom-10 left-8 top-10 w-0.5 bg-line lg:hidden" />
+            <li aria-hidden className="process-line-v absolute bottom-10 left-8 top-10 w-0.5 origin-top bg-brand-500 lg:hidden" />
+            <li aria-hidden className="absolute left-[calc(100%/14)] right-[calc(100%/14)] top-10 hidden h-0.5 bg-line lg:block" />
+            <li aria-hidden className="process-line-h absolute left-[calc(100%/14)] right-[calc(100%/14)] top-10 hidden h-0.5 origin-left bg-brand-500 lg:block" />
 
             {PROCESS.map((s) => {
               const Icon = s.icon;
@@ -402,7 +413,7 @@ export function HomePage() {
                   <div className="process-text pt-1 lg:mt-6 lg:pt-0">
                     <p className="font-mono text-[0.6875rem] font-semibold tracking-wider text-brand-600">STEP {s.step}</p>
                     <h3 className="mt-1.5 text-lg font-extrabold uppercase leading-tight text-ink lg:text-xl">{s.label}</h3>
-                    <p className="mt-2 text-sm leading-snug text-ink/55">{s.note}</p>
+                    <p className="mt-2 text-sm leading-snug text-ink/65">{s.note}</p>
                   </div>
                 </li>
               );
@@ -431,10 +442,10 @@ export function HomePage() {
                 <div data-reveal key={s.title} className="group flex flex-col bg-white p-7 transition-colors hover:bg-ink">
                   <div className="flex items-center justify-between">
                     <Icon className="h-7 w-7 text-brand-600 transition-colors group-hover:text-brand-400" strokeWidth={1.6} />
-                    <span className="font-mono text-[0.6875rem] text-ink/35 group-hover:text-white/40">0{i + 1}</span>
+                    <span className="font-mono text-[0.6875rem] text-ink/65 group-hover:text-white/65">0{i + 1}</span>
                   </div>
                   <h3 className="mt-12 text-xl font-extrabold uppercase leading-tight text-ink group-hover:text-white">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/60 group-hover:text-white/60">{s.desc}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/65 group-hover:text-white/65">{s.desc}</p>
                 </div>
               );
             })}
@@ -478,12 +489,12 @@ export function HomePage() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <ShieldCheck className="h-8 w-8 text-brand-600 group-hover:text-brand-400" strokeWidth={1.5} />
-                  <span className="font-mono text-[0.625rem] text-ink/45 group-hover:text-white/45">{c.certNumber}</span>
+                  <span className="font-mono text-[0.625rem] text-ink/65 group-hover:text-white/65">{c.certNumber}</span>
                 </div>
                 <h3 className="mt-10 text-3xl font-extrabold uppercase leading-none tracking-tight text-ink group-hover:text-white">{c.title}</h3>
                 <p className="mt-3 flex-1 text-sm font-semibold leading-relaxed text-ink/75 group-hover:text-white/80">{c.subtitle}</p>
                 <div className="mt-8 flex items-center justify-between border-t border-ink/10 pt-4 group-hover:border-white/15">
-                  <span className="font-mono text-[0.625rem] uppercase tracking-wider text-ink/50 group-hover:text-white/50">Valid: {c.validUntil}</span>
+                  <span className="font-mono text-[0.625rem] uppercase tracking-wider text-ink/65 group-hover:text-white/65">Valid: {c.validUntil}</span>
                   <ArrowUpRight className="h-5 w-5 text-ink group-hover:text-white" />
                 </div>
               </a>
@@ -499,7 +510,7 @@ export function HomePage() {
             <Label index="07" className="!text-ink">
               Key Numbers
             </Label>
-            <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/60">Optional Section</span>
+            <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/65">Optional Section</span>
           </div>
           <div className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-ink/15 md:grid-cols-3">
             {keyNumbers.map((n) => (

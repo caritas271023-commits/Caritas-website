@@ -72,7 +72,7 @@ export function AboutPage() {
             <Target className="h-9 w-9 text-brand-600" strokeWidth={1.5} />
             <h3 className="mt-10 text-4xl font-extrabold uppercase text-ink">Our Mission</h3>
             <p className="mt-5 text-lg leading-relaxed text-ink/70">{MISSION}</p>
-            <p className="mt-4 text-base leading-relaxed text-ink/55">
+            <p className="mt-4 text-base leading-relaxed text-ink/65">
               Our purpose is simple: to deliver reliable hand protection that lets healthcare professionals work with confidence and keeps patients safe.
             </p>
           </article>
@@ -80,7 +80,7 @@ export function AboutPage() {
             <Eye className="h-9 w-9 text-brand-400" strokeWidth={1.5} />
             <h3 className="mt-10 text-4xl font-extrabold uppercase">Our Vision</h3>
             <p className="mt-5 text-lg leading-relaxed text-white/75">{VISION_AND_DIRECTION.globalVision}</p>
-            <p className="mt-4 text-base leading-relaxed text-white/55">{VISION_AND_DIRECTION.continuousImprovement}</p>
+            <p className="mt-4 text-base leading-relaxed text-white/65">{VISION_AND_DIRECTION.continuousImprovement}</p>
           </article>
         </Container>
       </section>
@@ -154,7 +154,7 @@ export function AboutPage() {
                 <div data-reveal key={v.title} className="group rounded-3xl bg-white p-7 ring-1 ring-line transition-colors hover:bg-brand-500">
                   <Icon className="h-8 w-8 text-brand-600 group-hover:text-ink" strokeWidth={1.5} />
                   <h3 className="mt-12 text-2xl font-extrabold uppercase text-ink">{v.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/60 group-hover:text-ink/80">{v.desc}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/65 group-hover:text-ink/80">{v.desc}</p>
                 </div>
               );
             })}

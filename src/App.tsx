@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -7,14 +7,25 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { Loader } from './components/Loader';
-import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ProductsPage } from './pages/ProductsPage';
+import { Seo } from './components/Seo';
 import { Region, SiteEditor } from './editor/SiteEditor';
-import { QualityPage } from './pages/QualityPage';
-import { ContactPage } from './pages/ContactPage';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// every page is its own file, downloaded when it is needed
+const PAGES: Record<string, () => Promise<{ default: ComponentType }>> = {
+  '/': () => import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
+  '/about': () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+  '/products': () => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })),
+  '/quality': () => import('./pages/QualityPage').then((m) => ({ default: m.QualityPage })),
+  '/contact': () => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+};
+// the page we open on starts downloading at once
+const first = PAGES[window.location.pathname.replace(/\/+$/, '') || '/']?.();
+const VIEWS = Object.entries(PAGES).map(([path, load]) => {
+  const isFirst = path === (window.location.pathname.replace(/\/+$/, '') || '/');
+  return { path, Page: lazy(isFirst && first ? () => first : load) };
+});
 
 function AppLayout() {
   const { pathname, hash } = useLocation();
@@ -57,30 +68,43 @@ function AppLayout() {
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '');
-      setTimeout(() => {
+      // the page may still be downloading: look again for a short while
+      let tries = 0;
+      let timer = 0;
+      const look = () => {
         const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 120);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        else if (tries++ < 40) timer = window.setTimeout(look, 120);
+      };
+      timer = window.setTimeout(look, 120);
+      return () => window.clearTimeout(timer);
     }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname, hash]);
 
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
+      <Seo />
       {loading && <Loader onDone={finishLoading} />}
       <Region id="nav">
         <Navbar />
       </Region>
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={<Region id="/"><HomePage /></Region>} />
-          <Route path="/about" element={<Region id="/about"><AboutPage /></Region>} />
-          <Route path="/products" element={<Region id="/products"><ProductsPage /></Region>} />
-          <Route path="/quality" element={<Region id="/quality"><QualityPage /></Region>} />
-          <Route path="/contact" element={<Region id="/contact"><ContactPage /></Region>} />
+          {VIEWS.map(({ path, Page }) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                // Suspense stays outside Region: saved edits are laid over the page only after it has arrived
+                <Suspense fallback={<div className="min-h-screen" />}>
+                  <Region id={path}>
+                    <Page />
+                  </Region>
+                </Suspense>
+              }
+            />
+          ))}
         </Routes>
       </main>
       <Region id="footer">

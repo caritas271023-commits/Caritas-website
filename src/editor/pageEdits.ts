@@ -1,3 +1,5 @@
+import { photoAttrs } from '../data/photos';
+
 /**
  * Saved changes to the website, laid over what the code renders.
  *
@@ -163,6 +165,11 @@ export class PageModel {
         img.className = `absolute inset-0 h-full w-full rounded-[inherit] ${el.dataset.photoSlot === 'contain' ? 'object-contain' : 'object-cover'}`;
         el.append(img);
       } else if (el.nextElementSibling instanceof HTMLVideoElement) el.nextElementSibling.style.display = 'none'; // hero film over its still
+      const small = photoAttrs(e.to, img.sizes.replace(/^auto, /, '') || '92vw', img.loading === 'lazy');
+      for (const [name, value] of [['width', small.width], ['height', small.height], ['sizes', small.sizes], ['srcset', small.srcSet]] as const) {
+        if (value) img.setAttribute(name, String(value));
+        else img.removeAttribute(name);
+      }
       if (onError) img.addEventListener('error', () => onError(img), { once: true });
       img.src = src;
     }
@@ -197,7 +204,22 @@ export class PageModel {
     return Array.from(el.parentElement?.children ?? []).filter((c) => this.ids.has(c)) as HTMLElement[];
   }
 
-  apply(e: PageEdits | undefined, onError?: (img: HTMLImageElement) => void) {
+  /** visitors: deleted links lead nowhere, and a card with nothing left inside goes away completely */
+  private closeLinks(el: HTMLElement) {
+    const off = (a: HTMLAnchorElement) => {
+      a.removeAttribute('href');
+      a.setAttribute('role', 'presentation');
+    };
+    for (const a of [el, ...Array.from(el.querySelectorAll('a'))]) if (a instanceof HTMLAnchorElement) off(a);
+    const card = el.parentElement?.closest('a');
+    if (!card || !this.root.contains(card)) return;
+    if (Array.from(card.children).every((c) => (c as HTMLElement).style.display === 'none')) {
+      card.style.display = 'none';
+      off(card);
+    }
+  }
+
+  apply(e: PageEdits | undefined, onError?: (img: HTMLImageElement) => void, editing = false) {
     if (e) {
       const stale: string[] = [];
       for (const d of e.dups) {
@@ -221,7 +243,11 @@ export class PageModel {
         } else stale.push(id);
       }
       for (const [id, s] of Object.entries(e.hidden)) {
-        if (this.sigs.get(id) === s) this.els.get(id)!.style.display = 'none';
+        if (this.sigs.get(id) === s) {
+          const el = this.els.get(id)!;
+          el.style.display = 'none';
+          if (!editing) this.closeLinks(el);
+        }
         else stale.push(id);
       }
       Object.values(e.order).forEach((l) => this.reorder(l));

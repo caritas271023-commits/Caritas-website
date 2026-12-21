@@ -95,6 +95,7 @@ const RAW = 'https://raw.githubusercontent.com/caritas271023-commits/Caritas-web
 const fromGitHub = (img: HTMLImageElement) => {
   const path = img.getAttribute('src') ?? '';
   if (path.startsWith('/images/edited/')) {
+    img.removeAttribute('srcset');
     img.crossOrigin = 'anonymous';
     img.src = RAW + path;
   }
@@ -110,7 +111,7 @@ function RegionBody({ id, children }: { id: string; children: ReactNode }) {
   useLayoutEffect(() => {
     if (!done.current) {
       done.current = new PageModel(id, ref.current!);
-      done.current.apply(edits.current[id], editing ? fromGitHub : undefined);
+      done.current.apply(edits.current[id], editing ? fromGitHub : undefined, editing);
       if (editing) done.current.makeEditable();
     }
     const model = done.current;

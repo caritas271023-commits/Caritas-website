@@ -21,7 +21,7 @@ const fieldClass =
 function Field({ id, label, children, wide }: { id: string; label: string; children: ReactNode; wide?: boolean }) {
   return (
     <div className={wide ? 'sm:col-span-2' : ''}>
-      <label htmlFor={id} className="mb-2 block font-mono text-[0.625rem] font-medium uppercase tracking-[0.16em] text-ink/55">
+      <label htmlFor={id} className="mb-2 block font-mono text-[0.625rem] font-medium uppercase tracking-[0.16em] text-ink/65">
         {label}
       </label>
       {children}
@@ -36,7 +36,7 @@ function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; ch
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ink/50">{label}</p>
+        <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ink/65">{label}</p>
         <div className="mt-1.5">{children}</div>
       </div>
     </div>
@@ -123,7 +123,7 @@ export function ContactPage() {
                       className="block text-sm font-semibold text-ink hover:text-brand-600"
                     >
                       {p.number}{' '}
-                      <span className="text-xs font-normal text-ink/50">({p.label})</span>
+                      <span className="text-xs font-normal text-ink/65">({p.label})</span>
                     </a>
                   ))}
                 </div>
@@ -134,7 +134,7 @@ export function ContactPage() {
               href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#1ebe5d]"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-[#1ebe5d]"
             >
               <MessageCircle className="h-4 w-4 fill-current" />
               Chat Directly on WhatsApp
@@ -142,11 +142,11 @@ export function ContactPage() {
 
             {/* Business hours (optional) */}
             <div className="mt-6 rounded-2xl border border-red-200 bg-red-50/60 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-red-600">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-red-700">
                 <Clock className="h-4 w-4" />
                 Business Hours
               </div>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-red-600">
+              <p className="mt-2 text-sm font-medium leading-relaxed text-red-700">
                 Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha working days aur
                 office/factory timings (e.g. Mon–Sat, 9:30 AM – 6:30 PM) aani chahiye.
               </p>
@@ -154,11 +154,11 @@ export function ContactPage() {
 
             {/* Social links (optional) */}
             <div className="mt-4 rounded-2xl border border-red-200 bg-red-50/60 p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-red-600">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-red-700">
                 <Share2 className="h-4 w-4" />
                 Social Links
               </div>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-red-600">
+              <p className="mt-2 text-sm font-medium leading-relaxed text-red-700">
                 Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha LinkedIn, Facebook,
                 Instagram aur IndiaMART profile links aani chahiye.
               </p>
@@ -168,7 +168,7 @@ export function ContactPage() {
                     key={soc}
                     href="#social-placeholder"
                     onClick={(e) => e.preventDefault()}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-600 hover:border-red-400"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:border-red-400"
                   >
                     Yaha {soc} Link aayega
                     <ExternalLink className="h-3 w-3 text-red-400" />
@@ -185,7 +185,7 @@ export function ContactPage() {
                 Enquiry Form
               </span>
               <h2 className="mt-3 text-4xl font-extrabold uppercase text-ink sm:text-5xl">Request a Quote</h2>
-              <p className="mt-2 text-sm text-ink/60">
+              <p className="mt-2 text-sm text-ink/65">
                 Fill in your requirement below and our team will respond to{' '}
                 <span className="font-semibold text-ink">{COMPANY_INFO.email}</span> or via
                 WhatsApp.
@@ -195,7 +195,7 @@ export function ContactPage() {
                 <div className="mt-8 rounded-xl border border-brand-200 bg-white p-8 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-brand-500" />
                   <h3 className="mt-4 text-2xl font-extrabold uppercase text-ink">Enquiry Ready to Dispatch!</h3>
-                  <p className="mt-2 text-sm text-ink/60">
+                  <p className="mt-2 text-sm text-ink/65">
                     Thank you, <strong>{formData.name || 'Partner'}</strong>. You can also forward
                     this exact enquiry straight to WhatsApp or Email for instant response:
                   </p>
@@ -204,7 +204,7 @@ export function ContactPage() {
                       href={whatsappDirectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-ink"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Send on WhatsApp

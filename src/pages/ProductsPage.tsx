@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowUpRight, Check, Download, FileText, Hand, MessageCircle, Package, Thermometer } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
-import { Glove3DCanvas } from '../components/Glove3DCanvas';
+import { Img } from '../components/Img';
+import { LazyGlove3D } from '../components/LazyGlove3D';
 import { ImagePlaceholder } from '../components/ImagePlaceholder';
 import { Container, Label, SectionHead, SpecList, btnGreen, btnOutline, btnPrimary, useReveal } from '../components/ui';
 import {
@@ -60,7 +61,7 @@ export function ProductsPage() {
                 type="button"
                 onClick={() => scrollTo(c.id)}
                 className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  activeTab === c.id ? 'bg-ink text-white' : 'text-ink/60 hover:bg-ink/5 hover:text-ink'
+                  activeTab === c.id ? 'bg-ink text-white' : 'text-ink/65 hover:bg-ink/5 hover:text-ink'
                 }`}
               >
                 {c.name}
@@ -80,7 +81,7 @@ export function ProductsPage() {
           </div>
           <div data-reveal className="lg:col-span-7">
             <div data-no-edit>
-              <Glove3DCanvas compact />
+              <LazyGlove3D />
             </div>
           </div>
         </Container>
@@ -94,7 +95,7 @@ export function ProductsPage() {
               <div className="hero-field relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-3xl lg:sticky lg:top-44">
                 <span className="absolute left-6 top-6 font-mono text-xs font-semibold text-ink/70">0{idx + 1} / 03</span>
                 <span className="absolute bottom-6 left-6 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/70">3D Render</span>
-                <img src={p.image} alt={p.name} className="h-[80%] w-auto object-contain drop-shadow-[0_30px_35px_rgba(7,20,15,0.4)]" />
+                <Img src={p.image} alt={p.name} sizes="(min-width: 1024px) 30vw, 75vw" className="h-[80%] w-auto object-contain drop-shadow-[0_30px_35px_rgba(7,20,15,0.4)]" />
               </div>
             </div>
 
@@ -110,7 +111,7 @@ export function ProductsPage() {
 
               <div className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-line sm:grid-cols-2">
                 <div className="bg-white p-6">
-                  <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ink/50">Available Options</p>
+                  <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ink/65">Available Options</p>
                   <ul className="mt-4 space-y-3">
                     {p.options.map((o) => (
                       <li key={o} className="flex items-start gap-2.5 text-sm font-medium text-ink">
@@ -121,7 +122,7 @@ export function ProductsPage() {
                   </ul>
                 </div>
                 <div className={p.sizes.length ? 'bg-white p-6' : 'bg-red-50/70 p-6'}>
-                  <p className={`font-mono text-[0.625rem] uppercase tracking-[0.16em] ${p.sizes.length ? 'text-ink/50' : 'text-red-600'}`}>
+                  <p className={`font-mono text-[0.625rem] uppercase tracking-[0.16em] ${p.sizes.length ? 'text-ink/65' : 'text-red-600'}`}>
                     Available Sizes {p.sizes.length ? '' : '(Missing Data)'}
                   </p>
                   {p.sizes.length ? (
@@ -180,7 +181,7 @@ export function ProductsPage() {
               return (
                 <article data-reveal key={s.title} className="flex flex-col overflow-hidden rounded-3xl bg-white/[0.04] ring-1 ring-white/10">
                   <div className="hero-field relative m-3 aspect-[4/3] overflow-hidden rounded-2xl">
-                    <img src={s.image} alt={s.title} className="absolute inset-0 m-auto h-[88%] w-auto object-contain drop-shadow-2xl" />
+                    <Img src={s.image} alt={s.title} sizes="(min-width: 768px) 20vw, 55vw" className="absolute inset-0 m-auto h-[88%] w-auto object-contain drop-shadow-2xl" />
                   </div>
                   <div className="flex flex-1 flex-col p-7">
                     <h3 className="text-2xl font-extrabold uppercase">{s.title}</h3>
@@ -230,10 +231,10 @@ export function ProductsPage() {
                 <table className="w-full min-w-[30rem]">
                   <thead className="border-y border-white/10">
                     <tr>
-                      <th className={th}>Size</th>
-                      <th className={th}>Min. Length (mm)</th>
-                      <th className={th}>Palm Width (mm)</th>
-                      <th className={th}>Weight / Pair (g)</th>
+                      <th scope="col" className={th}>Size</th>
+                      <th scope="col" className={th}>Min. Length (mm)</th>
+                      <th scope="col" className={th}>Palm Width (mm)</th>
+                      <th scope="col" className={th}>Weight / Pair (g)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
@@ -276,9 +277,9 @@ export function ProductsPage() {
                 <table className="w-full min-w-[30rem]">
                   <thead className="border-y border-line bg-paper">
                     <tr>
-                      <th className={`${th} !text-ink/55`}>Characteristic</th>
-                      <th className={`${th} !text-ink/55`}>Before Ageing</th>
-                      <th className={`${th} !text-ink/55`}>After Ageing (100 ± 2 °C, 22 h)</th>
+                      <th scope="col" className={`${th} !text-ink/65`}>Characteristic</th>
+                      <th scope="col" className={`${th} !text-ink/65`}>Before Ageing</th>
+                      <th scope="col" className={`${th} !text-ink/65`}>After Ageing (100 ± 2 °C, 22 h)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
@@ -337,10 +338,10 @@ export function ProductsPage() {
                 <table className="w-full min-w-[30rem]">
                   <thead className="border-y border-white/10">
                     <tr>
-                      <th className={th}>Size</th>
-                      <th className={th}>Palm Width (mm)</th>
-                      <th className={th}>Weight / Glove (g) — Powdered</th>
-                      <th className={th}>Weight / Glove (g) — Powder-Free</th>
+                      <th scope="col" className={th}>Size</th>
+                      <th scope="col" className={th}>Palm Width (mm)</th>
+                      <th scope="col" className={th}>Weight / Glove (g) — Powdered</th>
+                      <th scope="col" className={th}>Weight / Glove (g) — Powder-Free</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
@@ -358,7 +359,7 @@ export function ProductsPage() {
               <div className="grid gap-px border-t border-white/10 bg-white/10 sm:grid-cols-2">
                 {EXAM_SPEC.thickness.map((t) => (
                   <div key={t.location} data-edit-item className="bg-ink px-7 py-5">
-                    <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-white/50">Min. Thickness · {t.location}</p>
+                    <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-white/65">Min. Thickness · {t.location}</p>
                     <p className="mt-1 font-wide text-2xl font-extrabold">{t.value} mm</p>
                   </div>
                 ))}
@@ -398,7 +399,7 @@ export function ProductsPage() {
               <thead className="bg-ink">
                 <tr>
                   {['Glove Type', 'Sizes', 'Length', 'Thickness', 'Colour', 'Packing'].map((h) => (
-                    <th key={h} className={th}>
+                    <th key={h} scope="col" className={th}>
                       {h}
                     </th>
                   ))}
@@ -445,7 +446,7 @@ export function ProductsPage() {
           </div>
           <div data-reveal className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             <figure className="overflow-hidden rounded-3xl bg-ink">
-              <img src="/images/machine-5.jpeg" alt="Outer Wallet Sealing Machine" className="aspect-[4/5] w-full object-cover" />
+              <Img src="/images/machine-5.jpeg" alt="Outer Wallet Sealing Machine" sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw" className="aspect-[4/5] w-full object-cover" />
               <figcaption className="px-5 py-4 text-sm font-semibold text-white">Outer Wallet Sealing Machine</figcaption>
             </figure>
             <ImagePlaceholder label="Yaha Box & Master Carton Packaging ki photo aani chahiye" aspectClass="aspect-[4/5]" />
@@ -519,7 +520,7 @@ export function ProductsPage() {
               <FileText className="h-10 w-10 shrink-0 text-brand-600" strokeWidth={1.4} />
               <div>
                 <h3 className="text-2xl font-extrabold uppercase text-ink">Download Brochure &amp; Catalogue</h3>
-                <p className="mt-1 text-sm text-ink/60">
+                <p className="mt-1 text-sm text-ink/65">
                   Download the Caritas Safety Products 8-Page Brochure Content PDF or request a custom technical datasheet.
                 </p>
               </div>

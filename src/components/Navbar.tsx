@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ImagePlus } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { useScrolledPast } from './useScrolledPast';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -13,15 +14,8 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolledPast('40px');
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -47,16 +41,17 @@ export function Navbar() {
               title="Yaha Company Logo ki image aani chahiye"
             >
               <ImagePlus className="h-3 w-3 shrink-0 text-red-600" />
-              <span className="text-[0.5rem] font-bold leading-tight text-red-600">Logo Missing</span>
+              <span className="text-[0.5rem] font-bold leading-tight text-red-700">Logo Missing</span>
             </div>
             <div className={`hidden leading-none sm:block ${open ? 'text-white' : 'text-ink'}`}>
               <p className="font-wide text-[0.95rem] font-extrabold uppercase tracking-tight">{COMPANY_INFO.shortName}</p>
-              <p className="mt-1 font-mono text-[0.5625rem] uppercase tracking-[0.2em] opacity-60">Carisafe · Onsafe</p>
+              <p className="mt-1 font-mono text-[0.5625rem] uppercase tracking-[0.2em] opacity-70">Carisafe · Onsafe</p>
             </div>
+            <span className="sr-only">Caritas Safety home page</span>
           </Link>
 
           {/* Desktop links */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main menu" className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
@@ -89,7 +84,7 @@ export function Navbar() {
               className={`relative flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full lg:hidden ${
                 open ? 'bg-white' : 'bg-ink'
               }`}
-              aria-label="Toggle menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
             >
               <span className={`h-0.5 w-5 transition-transform ${open ? 'translate-y-1 rotate-45 bg-ink' : 'bg-white'}`} />
@@ -101,11 +96,12 @@ export function Navbar() {
 
       {/* Mobile full-screen menu */}
       <div
+        inert={!open}
         className={`fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 transition-[clip-path] duration-700 ease-[cubic-bezier(.7,0,.2,1)] lg:hidden ${
           open ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'
         }`}
       >
-        <nav className="flex flex-col">
+        <nav aria-label="Mobile menu" className="flex flex-col">
           {NAV_LINKS.map((item, i) => (
             <NavLink
               key={item.to}
@@ -117,14 +113,14 @@ export function Navbar() {
                 }`
               }
             >
-              <span className="font-mono text-xs font-normal text-white/40">0{i + 1}</span>
+              <span className="font-mono text-xs font-normal text-white/60">0{i + 1}</span>
               {item.label}
             </NavLink>
           ))}
         </nav>
         <Link
           to="/contact#enquiry-form"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-4 text-sm font-semibold text-white"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-4 text-sm font-semibold text-white"
         >
           Request a Quote
           <ArrowUpRight className="h-4 w-4" />

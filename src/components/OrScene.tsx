@@ -75,7 +75,7 @@ export function OrScene({ target, aspect, alt }: Props) {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden
         tabIndex={-1}
         className="absolute inset-0 h-full w-full object-cover"

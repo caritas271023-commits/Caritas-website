@@ -16,16 +16,16 @@ const colHead = 'font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-bra
 export function Footer() {
   const openLogin = useOpenLogin();
   return (
-    <footer className="relative overflow-hidden bg-ink text-white/65">
+    <footer className="relative overflow-hidden bg-ink text-white/80">
       <div className="mx-auto max-w-[90rem] px-5 pt-20 sm:px-8 lg:px-12">
         {/* CTA strip */}
         <div className="flex flex-col gap-8 border-b border-white/10 pb-14 lg:flex-row lg:items-end lg:justify-between">
-          <h3 className="max-w-3xl text-4xl font-extrabold uppercase leading-[0.95] text-white sm:text-6xl">
+          <h2 className="max-w-3xl text-4xl font-extrabold uppercase leading-[0.95] text-white sm:text-6xl">
             Partner with <span className="text-brand-400">Caritas</span> Safety Products
-          </h3>
+          </h2>
           <Link
             to="/contact#enquiry-form"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-brand-500 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-ink lg:self-auto"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-brand-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-ink lg:self-auto"
           >
             Request a Quote
             <ArrowUpRight className="h-4 w-4" />
@@ -41,15 +41,15 @@ export function Footer() {
             </p>
             <dl className="mt-6 space-y-2.5 text-xs">
               <div className="flex gap-3">
-                <dt className="w-14 shrink-0 font-mono uppercase text-white/40">GSTIN</dt>
+                <dt className="w-14 shrink-0 font-mono uppercase text-white/70">GSTIN</dt>
                 <dd className="font-mono text-white/80">{COMPANY_INFO.gstNumber}</dd>
               </div>
               <div className="flex gap-3">
-                <dt className="w-14 shrink-0 font-mono uppercase text-white/40">Udyam</dt>
+                <dt className="w-14 shrink-0 font-mono uppercase text-white/70">Udyam</dt>
                 <dd className="font-mono text-white/80">{COMPANY_INFO.udyamNumber}</dd>
               </div>
               <div className="flex gap-3">
-                <dt className="w-14 shrink-0 font-mono uppercase text-white/40">CIN</dt>
+                <dt className="w-14 shrink-0 font-mono uppercase text-white/70">CIN</dt>
                 <dd className="font-semibold leading-relaxed text-red-400">
                   Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha Company CIN Number aana chahiye
                 </dd>
@@ -58,7 +58,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h4 className={colHead}>Quick Links</h4>
+            <h3 className={colHead}>Quick Links</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {QUICK_LINKS.map((l) => (
                 <li key={l.to}>
@@ -71,7 +71,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className={colHead}>Locations</h4>
+            <h3 className={colHead}>Locations</h3>
             <div className="mt-5 space-y-5 text-sm">
               <div>
                 <p className="font-semibold text-white">Factory Address</p>
@@ -85,7 +85,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className={colHead}>Direct Contact</h4>
+            <h3 className={colHead}>Direct Contact</h3>
             <div className="mt-5 space-y-3.5 text-sm">
               <a href={`mailto:${COMPANY_INFO.email}`} className="flex items-center gap-3 transition-colors hover:text-white">
                 <Mail className="h-4 w-4 text-brand-400" />
@@ -96,7 +96,7 @@ export function Footer() {
                   <Phone className="mt-0.5 h-4 w-4 text-brand-400" />
                   <span>
                     {p.number}
-                    <span className="block text-xs text-white/40">{p.label}</span>
+                    <span className="block text-xs text-white/70">{p.label}</span>
                   </span>
                 </a>
               ))}
@@ -104,7 +104,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 py-6 font-mono text-[0.6875rem] uppercase tracking-wider text-white/40 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/10 py-6 font-mono text-[0.6875rem] uppercase tracking-wider text-white/70 md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.
           </p>
@@ -125,7 +125,7 @@ export function Footer() {
       {/* Giant wordmark */}
       <p
         aria-hidden="true"
-        className="font-wide pointer-events-none select-none whitespace-nowrap px-2 text-center text-[17.5vw] font-black uppercase leading-[0.78] tracking-[-0.06em] text-white/[0.06]"
+        className="font-wide pointer-events-none select-none whitespace-nowrap px-2 text-center text-[17.5vw] font-black uppercase leading-[0.78] tracking-[-0.06em] bg-gradient-to-r from-white/[0.06] to-white/[0.06] bg-clip-text text-transparent"
       >
         Caritas
       </p>
