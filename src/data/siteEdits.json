@@ -482,5 +482,18 @@
       "0/0/0/0/1": "CertificatesWe are committed to meeting applicable quality a"
     },
     "order": {}
+  },
+  "/contact": {
+    "texts": {
+      "0/0/1/0/0/2/0/1/0:0": {
+        "from": "Factory Address",
+        "to": "Factory & office Address"
+      }
+    },
+    "images": {},
+    "links": {},
+    "dups": [],
+    "hidden": {},
+    "order": {}
   }
 }
