@@ -472,5 +472,15 @@
       "0/0/4/0/1": "ISOSupported by relevant certifications and licences, includ"
     },
     "order": {}
+  },
+  "/certificates": {
+    "texts": {},
+    "images": {},
+    "links": {},
+    "dups": [],
+    "hidden": {
+      "0/0/0/0/1": "CertificatesWe are committed to meeting applicable quality a"
+    },
+    "order": {}
   }
 }
