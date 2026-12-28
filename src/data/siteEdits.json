@@ -483,6 +483,10 @@
       "0/0/2/0/1/7/1/2:0": {
         "from": "The final stage ensures gloves reach the user sterile and ready for clinical use, completing the journey from production to protection.",
         "to": "Packed surgical gloves undergo a validated sterilisation process, such as Ethylene Oxide (EtO), to achieve the required sterility assurance level. This ensures the products meet the necessary sterility requirements for surgical use."
+      },
+      "0/0/0/0/1/0/1:0": {
+        "from": "Consistency is not a bonus; it is the product. Discover our 7-stage automated manufacturing, laboratory inspection, and certified quality credentials.",
+        "to": "Consistency is not a bonus; it is the product. Discover our 7-stage Automated Manufacturing, Automated Packaging, and Certified Quality Credentials."
       }
     },
     "images": {
