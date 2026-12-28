@@ -459,6 +459,26 @@
       "0/0/2/0/1/3/1/2:0": {
         "from": "Gloves are tumbled in a controlled environment to refine their finish and condition, so that each pair is soft, clean and ready for the next stage.",
         "to": "After stripping, gloves undergo controlled tumbling to remove excess moisture and improve their softness, finish and handling characteristics. This process helps condition the gloves and prepares them for subsequent quality inspection and packaging."
+      },
+      "0/0/2/0/1/4/1/1:0": {
+        "from": "Auto Quality Check Machine",
+        "to": "Auto Quality INSPECTION"
+      },
+      "0/0/2/0/1/4/1/2:0": {
+        "from": "Automated inspection examines gloves for defects with a speed and accuracy that manual checking cannot sustain. Only gloves that meet our standard move forward.",
+        "to": "Gloves undergo automated inspection to identify visible defects and inconsistencies. The inspection process helps detect imperfections, maintain product uniformity and ensure that gloves meeting the required quality standards proceed to the packaging stage."
+      },
+      "0/0/2/0/1/5/1/1:0": {
+        "from": "Auto Walleting Machine",
+        "to": "AUTOMATED WALLETTING"
+      },
+      "0/0/2/0/1/5/1/2:0": {
+        "from": "Approved gloves are paired and placed into inner wallets by machine. Automation keeps handling minimal, packing uniform and every pair correctly presented.",
+        "to": "After quality inspection, approved gloves are automatically paired and placed into individual inner wallets. The automated process helps maintain accurate pair counts, uniform presentation and consistent packaging while minimising manual handling."
+      },
+      "0/0/2/0/1/6/1/2:0": {
+        "from": "The outer wallet adds a second layer of protection and clear presentation, keeping the gloves safe through storage, transport and use.",
+        "to": "Following inner walleting, gloves are enclosed in an outer protective wallet through an automated packaging process. This provides an additional layer of protection, maintains product presentation and helps safeguard the packaging during storage, handling and transportation."
       }
     },
     "images": {
