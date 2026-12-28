@@ -451,6 +451,14 @@
       "0/0/3/0/1/0/3/0/1:0": {
         "from": "27 MPa min.",
         "to": "25 MPa min."
+      },
+      "0/0/2/0/1/6/1/1:0": {
+        "from": "Outer Walleting Machine",
+        "to": "4 Side Seal Pouch Machine"
+      },
+      "0/0/2/0/1/3/1/2:0": {
+        "from": "Gloves are tumbled in a controlled environment to refine their finish and condition, so that each pair is soft, clean and ready for the next stage.",
+        "to": "After stripping, gloves undergo controlled tumbling to remove excess moisture and improve their softness, finish and handling characteristics. This process helps condition the gloves and prepares them for subsequent quality inspection and packaging."
       }
     },
     "images": {
