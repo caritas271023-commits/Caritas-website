@@ -415,7 +415,7 @@ export function HomePage() {
                   </div>
                   <div className="process-text pt-1 lg:mt-6 lg:pt-0">
                     <p className="font-mono text-[0.6875rem] font-semibold tracking-wider text-brand-600">STEP {s.step}</p>
-                    <h3 className="mt-1.5 text-lg font-extrabold uppercase leading-tight text-ink lg:text-xl">{s.label}</h3>
+                    <h3 className="mt-1.5 text-lg font-extrabold uppercase leading-tight text-ink lg:text-[0.9rem] xl:text-xl">{s.label}</h3>
                     <p className="mt-2 text-sm leading-snug text-ink/65">{s.note}</p>
                   </div>
                 </li>

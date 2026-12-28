@@ -246,7 +246,12 @@ export class PageModel {
         if (this.sigs.get(id) === s) {
           const el = this.els.get(id)!;
           el.style.display = 'none';
-          if (!editing) this.closeLinks(el);
+          if (!editing) {
+            this.closeLinks(el);
+            // a section left with nothing to show is hidden as well, so no empty band stays on the page
+            const section = el.parentElement?.closest('section');
+            if (section && Array.from(section.children).every((c) => (c as HTMLElement).style.display === 'none')) section.style.display = 'none';
+          }
         }
         else stale.push(id);
       }

@@ -28,6 +28,8 @@ const VIEWS = Object.entries(PAGES).map(([path, load]) => {
   return { path, Page: lazy(isFirst && first ? () => first : load) };
 });
 
+const NotFound = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+
 function AppLayout() {
   const { pathname, hash } = useLocation();
   const [loading, setLoading] = useState(true);
@@ -106,6 +108,14 @@ function AppLayout() {
               }
             />
           ))}
+          <Route
+            path="*"
+            element={
+              <Suspense fallback={<div className="min-h-screen" />}>
+                <NotFound />
+              </Suspense>
+            }
+          />
         </Routes>
       </main>
       <Region id="footer">
