@@ -479,6 +479,10 @@
       "0/0/2/0/1/6/1/2:0": {
         "from": "The outer wallet adds a second layer of protection and clear presentation, keeping the gloves safe through storage, transport and use.",
         "to": "Following inner walleting, gloves are enclosed in an outer protective wallet through an automated packaging process. This provides an additional layer of protection, maintains product presentation and helps safeguard the packaging during storage, handling and transportation."
+      },
+      "0/0/2/0/1/7/1/2:0": {
+        "from": "The final stage ensures gloves reach the user sterile and ready for clinical use, completing the journey from production to protection.",
+        "to": "Packed surgical gloves undergo a validated sterilisation process, such as Ethylene Oxide (EtO), to achieve the required sterility assurance level. This ensures the products meet the necessary sterility requirements for surgical use."
       }
     },
     "images": {
