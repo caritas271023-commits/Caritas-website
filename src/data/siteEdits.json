@@ -271,6 +271,14 @@
       "0/0/0/4/0/1:0": {
         "from": "Powdered & Powder-Free · Sizes 5.5 – 9.0",
         "to": "Powdered & Powder-Free · Sizes 6.0 – 8.0"
+      },
+      "0/0/3/0/1/1/1/0:0": {
+        "from": "General Hospital & Personal Use",
+        "to": "Powdered & Powder-Free • Sterile"
+      },
+      "0/0/3/0/1/2/1/0:0": {
+        "from": "Textured • Extra-Long • High-Sensitivity",
+        "to": "powder-free"
       }
     },
     "images": {
