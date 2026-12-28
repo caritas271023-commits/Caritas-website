@@ -454,7 +454,7 @@
       },
       "0/0/2/0/1/6/1/1:0": {
         "from": "Outer Walleting Machine",
-        "to": "4 Side Seal Pouch Machine"
+        "to": "FOUR Side Seal Pouch Machine"
       },
       "0/0/2/0/1/3/1/2:0": {
         "from": "Gloves are tumbled in a controlled environment to refine their finish and condition, so that each pair is soft, clean and ready for the next stage.",
@@ -487,6 +487,10 @@
       "0/0/0/0/1/0/1:0": {
         "from": "Consistency is not a bonus; it is the product. Discover our 7-stage automated manufacturing, laboratory inspection, and certified quality credentials.",
         "to": "Consistency is not a bonus; it is the product. Discover our 7-stage Automated Manufacturing, Automated Packaging, and Certified Quality Credentials."
+      },
+      "0/0/2/0/0/0/1/0/0:0": {
+        "from": "Two upstream stages prepare the latex; six machine-driven stages form, check, pack and sterilise every glove inside a clean, enclosed plant.",
+        "to": "Every glove begins with carefully prepared natural latex. Through a series of controlled manufacturing processes, the latex is transformed into high-quality surgical gloves. From latex preparation and glove formation to quality inspection, packing and sterilisation, each stage is carried out with care to ensure consistent quality, safety and reliability."
       }
     },
     "images": {
