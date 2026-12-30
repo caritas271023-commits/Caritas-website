@@ -93,19 +93,19 @@ export function HomePage() {
 
   const homeCertifications = CERTIFICATIONS.filter((c) => ['iso-13485', 'bis', 'md5'].includes(c.id));
 
+  // The client has filled in the number of customers in the page editor (src/data/siteEdits.json).
+  // Keep the texts of the third entry as they are: the saved edits look for them.
   const keyNumbers = [
-    { value: '2025', label: 'Manufacturing Since', note: `Commercial manufacturing started in ${COMPANY_INFO.commencementDate}.`, missing: false },
+    { value: '2025', label: 'Manufacturing Since', note: `Commercial manufacturing started in ${COMPANY_INFO.commencementDate}.` },
     {
       value: '100M+',
       label: 'Gloves Per Year',
       note: 'Annual production capacity of 100 million latex gloves from our automated plant.',
-      missing: false,
     },
     {
       value: 'XXX+',
       label: 'Number of Customers',
       note: 'Website Plan ke hisaab se yeh data brochure mein nahi hai — Yaha Total Customers count aayega',
-      missing: true,
     },
   ];
 
@@ -422,20 +422,26 @@ export function HomePage() {
       </section>
 
       {/* ================= KEY NUMBERS ================= */}
-      <section className="bg-brand-500 py-20 text-ink sm:py-24">
+      <section className="border-t border-line py-24 sm:py-32">
         <Container>
-          <div data-reveal className="flex items-center justify-between">
-            <Label index="07" className="!text-ink">
-              Key Numbers
-            </Label>
-            <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/65">Optional Section</span>
+          <div data-reveal>
+            <div className="flex items-center justify-between gap-4">
+              <Label index="07">Key Numbers</Label>
+              <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/65">Optional Section</span>
+            </div>
+            <h2 className="mt-5 text-[2.5rem] leading-[0.92] font-extrabold uppercase [word-spacing:0.1em] sm:text-6xl lg:text-[4.75rem]">Key Numbers</h2>
           </div>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-ink/15 md:grid-cols-3">
+          {/* one wide row per number. The size of the number follows the width of its row (cqw), so it always fits */}
+          <div className="mt-14 divide-y divide-line rounded-3xl border border-line bg-white px-6 sm:px-10 lg:px-14">
             {keyNumbers.map((n) => (
-              <div data-reveal key={n.label} className="bg-brand-500 p-7 sm:p-9">
-                <p className={`font-wide text-6xl font-black tracking-tight sm:text-7xl ${n.missing ? 'text-red-700' : ''}`}>{n.value}</p>
-                <p className="mt-4 text-lg font-extrabold uppercase">{n.label}</p>
-                <p className={`mt-2 text-sm leading-relaxed ${n.missing ? 'font-semibold text-red-800' : 'text-ink/70'}`}>{n.note}</p>
+              <div
+                data-reveal
+                key={n.label}
+                className="@container py-10 md:grid md:grid-cols-[minmax(58%,max-content)_minmax(0,1fr)] md:gap-x-8 lg:py-12"
+              >
+                <p className="font-wide text-[24cqw] leading-[0.8] font-black tracking-tight md:row-span-2 md:self-center md:text-[14cqw]">{n.value}</p>
+                <p className="mt-8 text-xl leading-tight font-extrabold uppercase sm:text-2xl md:mt-0 md:self-end lg:text-[1.75rem]">{n.label}</p>
+                <p className="mt-2 leading-relaxed lg:text-lg">{n.note}</p>
               </div>
             ))}
           </div>

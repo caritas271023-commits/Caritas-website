@@ -51,6 +51,11 @@ const OPAQUE = 'svg, canvas, video, iframe, select, textarea, input';
 export const previews = new Map<string, string>();
 
 const sig = (el: Element) => (el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 60);
+/** is anything left to see in here? empty boxes and thin lines do not count */
+const shows = (el: Element): boolean =>
+  (el as HTMLElement).style.display !== 'none' &&
+  (el.matches(`${PHOTO}, ${OPAQUE}`) ||
+    Array.from(el.childNodes).some((n) => (n instanceof Element ? shows(n) : n.nodeType === Node.TEXT_NODE && !!n.textContent?.trim())));
 /** the big product name fills the screen: a longer name gets smaller letters, so it is never cut off */
 export const fitName = (u: TextUnit, to: string) => (u.whole === 'char' && to.length > u.from.length ? `${u.from.length / to.length}em` : '');
 const wholeText = (el: Element, whole: 'char' | 'word') =>
@@ -253,7 +258,7 @@ export class PageModel {
             this.closeLinks(el);
             // a section left with nothing to show is hidden as well, so no empty band stays on the page
             const section = el.parentElement?.closest('section');
-            if (section && Array.from(section.children).every((c) => (c as HTMLElement).style.display === 'none')) section.style.display = 'none';
+            if (section && !shows(section)) section.style.display = 'none';
           }
         }
         else stale.push(id);
