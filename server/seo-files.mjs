@@ -86,7 +86,7 @@ const FILES = {
 
 /** the big photo at the top of each page is asked for first; `sizes` is the same as on the page (src/components/PageBanner.tsx, Hero.tsx) */
 const TOP_PHOTO = {
-  '/': ['/renders/hero-hand.webp', '(min-width: 1024px) and (min-aspect-ratio: 1/1) 33vw, 80vw'],
+  '/': ['/renders/hero-hand.webp', '(min-width: 1024px) and (min-aspect-ratio: 1/1) and (min-resolution: 1.5dppx) 42vw, (min-width: 1024px) and (min-aspect-ratio: 1/1) 75vw, 80vw'],
   '/about': ['/images/cover-page-photo.jpeg', '(min-width: 1024px) 40vw, 92vw'],
   '/products': ['/renders/glove-surgical.webp', '(min-width: 1024px) 40vw, 92vw'],
   '/quality': ['/images/machine-1.jpeg', '(min-width: 1024px) 40vw, 92vw'],

@@ -104,16 +104,16 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mt-8 min-h-[19rem] flex-1 side:absolute side:bottom-0 side:left-[calc(53.5%-var(--hand)/2)] side:mt-0 side:aspect-[1140/1408] side:min-h-0 side:w-[var(--hand)]">
+        <div className="relative mt-8 min-h-[19rem] flex-1 side:absolute side:-bottom-0.5 side:left-[calc(53.5%-var(--hand)/2)] side:mt-0 side:aspect-[1140/1408] side:min-h-0 side:w-[var(--hand)]">
           <div className="hero-figure absolute inset-0 will-change-transform">
             <div className="hero-sink absolute inset-0 will-change-transform">
               <div className="hero-figure-inner absolute inset-0 will-change-transform">
-                {/* `sizes` is the same in server/seo-files.mjs */}
+                {/* `sizes` is the same in server/seo-files.mjs. On a normal computer screen it asks for a copy about three times larger than shown: the folds of the glove look sharper */}
                 <Img
                   first
                   src="/renders/hero-hand.webp"
                   alt="Raised hand in a white latex glove"
-                  sizes="(min-width: 1024px) and (min-aspect-ratio: 1/1) 33vw, 80vw"
+                  sizes="(min-width: 1024px) and (min-aspect-ratio: 1/1) and (min-resolution: 1.5dppx) 42vw, (min-width: 1024px) and (min-aspect-ratio: 1/1) 75vw, 80vw"
                   className="absolute inset-0 h-full w-full object-contain object-bottom"
                   photoClass="absolute inset-0 h-full w-full rounded-t-3xl object-cover side:left-[13%] side:w-[87%]"
                 />

@@ -6,6 +6,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const WIDTHS = [320, 480, 640, 960, 1400];
+/** the hand at the top of the home page is a 4K picture: larger copies for large screens, and less squeezed */
+const FINE = { 'hero-hand.webp': { widths: [320, 480, 640, 960, 1280, 1700, 2400, 3135], quality: 86 } };
 const DIRS = ['images', 'images/edited', 'renders']; // not the long film sequences in renders/*/
 const ID = 'virtual:photo-sizes';
 
@@ -28,8 +30,9 @@ export function photoSizes() {
         if (build) {
           const hash = createHash('sha256').update(buf).digest('hex').slice(0, 8);
           const modern = /\.webp$/i.test(name);
-          for (const width of new Set([...WIDTHS.filter((x) => x < w), Math.min(w, WIDTHS.at(-1))])) {
-            const small = width === w && modern ? buf : await sharp(buf).rotate().resize({ width }).webp({ quality: 76, effort: 5, smartSubsample: true }).toBuffer();
+          const { widths, quality } = FINE[name] ?? { widths: WIDTHS, quality: 76 };
+          for (const width of new Set([...widths.filter((x) => x < w), Math.min(w, widths.at(-1))])) {
+            const small = width === w && modern ? buf : await sharp(buf).rotate().resize({ width }).webp({ quality, effort: 5, smartSubsample: true }).toBuffer();
             const fileName = `assets/photos/${path.parse(name).name}-${width}-${hash}.webp`;
             files.push({ fileName, source: small });
             sizes.push([`/${fileName}`, width]);
