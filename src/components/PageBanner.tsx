@@ -64,10 +64,11 @@ export function PageBanner({ title, subtitle, breadcrumb, index = '00', imageUrl
               >
                 <Img
                   first
-                  sizes={render ? '(min-width: 1024px) 25vw, 55vw' : '(min-width: 1024px) 40vw, 92vw'}
+                  sizes="(min-width: 1024px) 40vw, 92vw"
                   src={imageUrl}
                   alt={imageAlt || title}
                   className={render ? 'relative h-[92%] w-auto object-contain drop-shadow-2xl' : 'aspect-[4/3] w-full object-cover'}
+                  photoClass={render ? 'absolute inset-0 h-full w-full object-cover' : undefined}
                 />
               </div>
             ) : (

@@ -88,7 +88,7 @@ const FILES = {
 const TOP_PHOTO = {
   '/': ['/renders/hero-hand.webp', '(min-width: 1024px) and (min-aspect-ratio: 1/1) 33vw, 80vw'],
   '/about': ['/images/cover-page-photo.jpeg', '(min-width: 1024px) 40vw, 92vw'],
-  '/products': ['/renders/glove-surgical.webp', '(min-width: 1024px) 25vw, 55vw'],
+  '/products': ['/renders/glove-surgical.webp', '(min-width: 1024px) 40vw, 92vw'],
   '/quality': ['/images/machine-1.jpeg', '(min-width: 1024px) 40vw, 92vw'],
   '/certificates': ['/images/machine-3.jpeg', '(min-width: 1024px) 40vw, 92vw'],
 };
