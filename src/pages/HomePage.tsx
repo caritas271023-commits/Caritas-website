@@ -121,7 +121,7 @@ export function HomePage() {
 
       <Marquee
         tone="dark"
-        items={['Sterile Latex Surgical Gloves', 'Powdered & Powder-Free', 'Latex Examination Gloves', 'ISO 13485:2016', 'BIS IS 13422:2024', 'CDSCO MD-5', 'Made in India']}
+        items={['Sterile Latex Surgical Gloves', 'Powdered & Powder-Free', 'Latex Examination Gloves', 'ISO 13485:2016', 'BIS IS 13422:2024', 'CDSCO MD-5', 'Make in India']}
       />
 
       {/* ================= ABOUT INTRO ================= */}

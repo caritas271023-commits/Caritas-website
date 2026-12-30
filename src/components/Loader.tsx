@@ -23,8 +23,8 @@ uniform float size, liq, time, rot, zoom, show, alpha, halo, haloA, px;
 float box(vec2 q, float h, float r){ q = abs(q) - h + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 vec4 tex(vec2 u){
   vec2 t = vec2(u.x / (0.76 * 0.4345), -u.y / 0.76) * .5 + .5;
-  if (t.x < 0. || t.y < 0. || t.x > 1. || t.y > 1.) return vec4(0.);
-  return texture2D(glove, t);
+  vec4 g = texture2D(glove, t, -.5);
+  return t.x < 0. || t.y < 0. || t.x > 1. || t.y > 1. ? vec4(0.) : g;
 }
 void main(){
   float an = atan(p.y, p.x);
@@ -83,7 +83,16 @@ function createDrop(canvas: HTMLCanvasElement) {
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 
   const img = new Image();
-  img.onload = () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  img.onload = () => {
+    // the graphics card also gets smaller copies, so the small glove has smooth edges; they need sizes like 512 and 1024
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 1024;
+    c.getContext('2d')?.drawImage(img, 0, 0, c.width, c.height);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  };
   img.src = '/renders/glove-single.webp';
 
   const px = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
@@ -199,8 +208,8 @@ export function Loader({ onDone }: { onDone: () => void }) {
             style={{ width: `calc(var(--tile) * ${SPAN})`, height: `calc(var(--tile) * ${SPAN})` }}
           />
         </div>
-        <p className="font-wide text-[calc(var(--tile)*0.4)] font-black uppercase leading-[1.02] tracking-[-0.04em] text-white">
-          {['Caritas', 'Safety'].map((t) => (
+        <p className="font-wide text-[calc(var(--tile)*0.36)] font-black uppercase leading-[1.02] tracking-[-0.04em] text-white">
+          {['Caritas', 'Safety', 'Products'].map((t) => (
             <span key={t} className="block overflow-hidden pr-[0.08em]">
               <span className="ld-name block will-change-transform">{t}</span>
             </span>

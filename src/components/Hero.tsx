@@ -99,7 +99,7 @@ export function Hero() {
             <p>Sizes 6.0 – 8.0</p>
           </div>
           <div className="hero-fade text-right">
-            <p>Made in India</p>
+            <p>Make in India</p>
             <p>Manufacturing since {COMPANY_INFO.commencementDate}</p>
           </div>
         </div>
