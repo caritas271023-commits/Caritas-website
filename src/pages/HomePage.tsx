@@ -22,6 +22,7 @@ import {
 import { loaderRemaining } from '../components/Loader';
 import { Img } from '../components/Img';
 import { OrScene } from '../components/OrScene';
+import { BoxFilm } from '../components/BoxFilm';
 import { FactoryScroll } from '../components/FactoryScroll';
 
 import { Container, Label, Marquee, MissingNote, SectionHead, btnOutline, btnPrimary, useReveal } from '../components/ui';
@@ -227,15 +228,16 @@ export function HomePage() {
             </SectionHead>
           </div>
 
-          <div data-reveal className="relative mt-16 overflow-hidden rounded-3xl">
+          <div data-reveal className="relative isolate mt-16 overflow-hidden rounded-3xl bg-ink">
             <Img
               sizes="(min-width: 1440px) 84rem, 94vw"
               src="/images/cover-page-photo.jpeg"
               alt="Caritas Safety Products manufacturing plant, Untva, Mehsana"
               className="aspect-[4/3] w-full object-cover sm:aspect-[21/9]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-            <dl className="absolute inset-x-0 bottom-0 grid grid-cols-2 gap-px bg-white/10 text-white backdrop-blur-md lg:grid-cols-4">
+            <div className="pointer-events-none absolute inset-0 z-[1] hidden bg-gradient-to-t from-ink/80 via-ink/10 to-transparent lg:block" />
+            {/* phones and tablets: the facts stand under the film, not on it */}
+            <dl className="relative z-[1] grid grid-cols-2 gap-px bg-white/10 text-white lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-4 lg:backdrop-blur-md">
               {[
                 ['Incorporated', COMPANY_INFO.incorporationDate],
                 ['Manufacturing Since', COMPANY_INFO.commencementDate],
@@ -248,6 +250,8 @@ export function HomePage() {
                 </div>
               ))}
             </dl>
+            {/* drone film of the plant, made in Blender; last in the box because the page editor counts positions */}
+            <BoxFilm dir="/renders/drone" className="aspect-[4/3] sm:aspect-[21/9]" />
           </div>
         </Container>
       </section>

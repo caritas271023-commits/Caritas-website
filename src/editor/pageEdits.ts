@@ -165,6 +165,8 @@ export class PageModel {
         img.className = `absolute inset-0 h-full w-full rounded-[inherit] ${el.dataset.photoSlot === 'contain' ? 'object-contain' : 'object-cover'}`;
         el.append(img);
       } else if (el.nextElementSibling instanceof HTMLVideoElement) el.nextElementSibling.style.display = 'none'; // hero film over its still
+      const film = el.parentElement?.querySelector<HTMLElement>(':scope > video[data-over-photo]');
+      if (film) film.style.display = 'none'; // the client's own photo wins over our film
       if (img.dataset.photoClass) img.className = img.dataset.photoClass; // a photo fills the box, a cut-out glove stands in it
       const small = photoAttrs(e.to, img.sizes.replace(/^auto, /, '') || '92vw', img.loading === 'lazy');
       for (const [name, value] of [['width', small.width], ['height', small.height], ['sizes', small.sizes], ['srcset', small.srcSet]] as const) {
