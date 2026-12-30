@@ -1,117 +1,72 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
+import type { Plant } from './plantScene';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FRAMES = 150;
-// small screens get a lighter 960px set; desktop gets the sharp 1600px set
-const src = (i: number) =>
-  `/renders/${typeof window !== 'undefined' && window.innerWidth < 800 ? 'plant-sm' : 'plant'}/${String(i).padStart(3, '0')}.webp`;
+const TITLES = [
+  { big: '100 Million', small: 'gloves a year' },
+  { big: 'We make', small: 'surgical & examination gloves' },
+  { big: 'Caritas', small: 'Safety Products' },
+];
 
 /**
- * Pinned, scroll-scrubbed film of our real plant (Untva, Kadi): the drone photo lifted into 3D in Blender,
- * the camera arcs around it while 3D titles rise out of the yard through smoke —
- * "100 Million gloves a year" → "We make surgical & examination gloves" → "Caritas Safety Products".
- * Frames are decoded to ImageBitmaps up-front so scrubbing only blits — no layout, no filters.
+ * Our real plant (Untva, Kadi) in 3D, built in Blender from the drone photos. Scrolling flies the camera around it (GSAP),
+ * the browser draws it live (WebGL). The 3D files are only downloaded when the visitor comes near.
+ * A still picture stays in place while it loads, and on devices without WebGL.
  */
 export function FactoryScroll() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [near, setNear] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d', { alpha: false });
-    if (!section || !canvas || !ctx) return;
+    const section = sectionRef.current!;
+    const canvas = canvasRef.current!;
+    const stop = new AbortController();
+    const cam = { t: 0 };
+    let plant: Plant | undefined;
 
-    const frames: (ImageBitmap | HTMLImageElement | undefined)[] = new Array(FRAMES);
-    let current = 0;
-    let drawn = -1;
-    let started = false;
-    let cancelled = false;
-
-    const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.round(canvas.clientWidth * dpr);
-      const h = Math.round(canvas.clientHeight * dpr);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        drawn = -1;
-      }
-    };
-
-    const draw = (i: number) => {
-      // fall back to the nearest frame that is ready
-      let f = frames[i];
-      for (let d = 1; !f && d < FRAMES; d++) f = frames[i - d] || frames[i + d];
-      if (!f || i === drawn) return;
-      const fw = 'naturalWidth' in f ? f.naturalWidth : f.width;
-      const fh = 'naturalHeight' in f ? f.naturalHeight : f.height;
-      // landscape: cover. portrait phones: zoom so the titles (centre ~half of the frame) stay fully in view
-      const portrait = canvas.height > canvas.width;
-      const s = portrait ? Math.min(Math.max(canvas.width / fw, canvas.height / fh), (canvas.width / fw) * 1.9) : Math.max(canvas.width / fw, canvas.height / fh);
-      if (portrait) {
-        ctx.fillStyle = '#07140f';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      const dw = fw * s;
-      const dh = fh * s;
-      ctx.drawImage(f, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-      if (frames[i]) drawn = i;
-    };
-
-    const load = () => {
-      if (started) return;
-      started = true;
-      // first frame first, then the rest in order
-      for (let i = 0; i < FRAMES; i++) {
-        const im = new Image();
-        im.src = src(i + 1);
-        im.decode()
-          .then((): Promise<ImageBitmap | HTMLImageElement> | HTMLImageElement => ('createImageBitmap' in window ? createImageBitmap(im) : im))
-          .then((bmp) => {
-            if (cancelled) return;
-            frames[i] = bmp;
-            if (Math.abs(i - current) < 3 || drawn < 0) {
-              drawn = -1;
-              draw(current);
-            }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        setNear(true);
+        import('./plantScene')
+          .then((m) => m.createPlant(canvas, stop.signal))
+          .then((p) => {
+            if (stop.signal.aborted) return p.dispose();
+            plant = p;
+            p.set(cam.t);
+            requestAnimationFrame(() => requestAnimationFrame(() => !stop.signal.aborted && setReady(true)));
           })
-          .catch(() => undefined);
-      }
-    };
-    const io = new IntersectionObserver((e) => e[0].isIntersecting && load(), { rootMargin: '200% 0px' });
-    io.observe(section);
-
-    size();
-    const onResize = () => {
-      size();
-      draw(current);
-    };
-    window.addEventListener('resize', onResize);
-
-    const st = ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => {
-        // reach the last frame at 85% so the company name holds on screen before the footer arrives
-        const f = Math.min(FRAMES - 1, Math.round(Math.min(1, self.progress / 0.85) * (FRAMES - 1)));
-        if (f !== current) {
-          current = f;
-          draw(f);
-        }
+          .catch(() => undefined); // the still picture stays
       },
-    });
+      { rootMargin: '150% 0px' },
+    );
+    io.observe(section);
+    const ro = new ResizeObserver(() => plant?.resize());
+    ro.observe(canvas);
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+      // the flight ends at 92 % so the company name holds before the footer arrives
+      tl.to(cam, { t: 1, duration: 0.92, onUpdate: () => plant?.set(cam.t) }, 0).to({}, { duration: 0.08 }, 0.92);
+      gsap.utils.toArray<HTMLElement>('[data-title]').forEach((el, i) => {
+        const at = [0.05, 0.38, 0.74][i];
+        tl.fromTo(el, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.06, ease: 'power2.out' }, at);
+        if (i < 2) tl.to(el, { autoAlpha: 0, y: -50, duration: 0.05, ease: 'power2.in' }, at + 0.22);
+      });
+    }, section);
 
     return () => {
-      cancelled = true;
+      stop.abort();
       io.disconnect();
-      st.kill();
-      window.removeEventListener('resize', onResize);
-      frames.forEach((f) => f && 'close' in f && f.close());
+      ro.disconnect();
+      ctx.revert();
+      plant?.dispose();
     };
   }, []);
 
@@ -119,14 +74,29 @@ export function FactoryScroll() {
     <section ref={sectionRef} className="relative h-[460vh] bg-ink" aria-label="Our plant in Untva, Kadi">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/50 to-transparent" />
-        <p className="absolute left-5 top-24 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-white/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] sm:left-10">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-ink/50 to-transparent" />
+        <p className="absolute left-5 top-24 z-10 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-white/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] sm:left-10">
           [ Our Plant ] — Untva, Kadi, Mehsana · Gujarat
         </p>
         <div className="sr-only">
           <p>100 million gloves a year.</p>
           <p>We make sterile latex surgical gloves and latex examination gloves.</p>
           <p>Caritas Safety Products Private Limited.</p>
+        </div>
+        <div data-no-edit aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {near && (
+            <picture>
+              <source media="(max-aspect-ratio: 1/1)" srcSet="/plant3d/still-tall.webp" />
+              <img src="/plant3d/still.webp" alt="" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${ready ? 'opacity-0' : ''}`} />
+            </picture>
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/50 to-transparent" />
+          {TITLES.map((t) => (
+            <div key={t.big} data-title className="invisible absolute inset-x-5 bottom-[12svh] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] sm:inset-x-10">
+              <span className="block font-display text-[clamp(2.75rem,9.5vw,8.5rem)] font-extrabold uppercase leading-[0.9]">{t.big}</span>
+              <span className="mt-2 block font-display text-[clamp(1.35rem,3.4vw,3rem)] font-bold uppercase leading-[1.05]">{t.small}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
