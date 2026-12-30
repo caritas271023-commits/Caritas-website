@@ -19,9 +19,8 @@ import {
   Stethoscope,
   Truck,
 } from 'lucide-react';
-import { loaderRemaining } from '../components/Loader';
+import { Hero } from '../components/Hero';
 import { Img } from '../components/Img';
-import { OrScene } from '../components/OrScene';
 import { BoxFilm } from '../components/BoxFilm';
 import { FactoryScroll } from '../components/FactoryScroll';
 
@@ -34,14 +33,6 @@ import {
   WHO_WE_SERVE,
   WHY_CHOOSE_US,
 } from '../data/siteData';
-
-const HERO_PRODUCT = 'Carisafe';
-
-// operating theatre film (blender/or2.py); `gloves` comes from points.json and tells the arrow where to point
-const THEATRE = {
-  wide: { still: '/renders/theatre/wide.webp?v=2', film: '/renders/theatre/wide.mp4?v=2', width: 1600, height: 900, gloves: { x: 0.543, y: 0.53 }, focusX: 0.58 },
-  tall: { still: '/renders/theatre/tall.webp?v=2', film: '/renders/theatre/tall.mp4?v=2', width: 1080, height: 1440, gloves: { x: 0.56, y: 0.516 }, focusX: 0.5 },
-};
 
 const PROCESS = [
   { step: '01', label: 'Raw Material', icon: Layers, note: 'Latex & chemicals checked on arrival' },
@@ -69,30 +60,7 @@ export function HomePage() {
   useReveal(pageRef);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const delay = Math.max(0, loaderRemaining() - 0.45);
-
-      // Hero intro
-      const intro = gsap.timeline({ delay });
-      intro
-        .from('.hero-figure', { scale: 1.12, yPercent: 6, duration: 1.6, ease: 'power3.out' }, 0)
-        .from('.hero-char', { yPercent: 105, duration: 1.1, ease: 'power4.out', stagger: 0.045 }, 0.15)
-        .from('.hero-fade', { y: 16, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, 0.55);
-
-      // Hero parallax on scroll
-      gsap.to('.hero-figure', {
-        yPercent: 12,
-        scale: 1.04,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.to('.hero-title', {
-        yPercent: -60,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-
-    }, pageRef);
+    const ctx = gsap.context(() => {}, pageRef);
 
     // the parts further down are prepared when the browser has a free moment
     const later = () => ctx.add(() => {
@@ -116,17 +84,7 @@ export function HomePage() {
     const idle = 'requestIdleCallback' in window ? window.requestIdleCallback(later, { timeout: 2000 }) : 0;
     const timer = idle ? 0 : window.setTimeout(later, 600);
 
-    // Subtle mouse parallax on the hero figure
-    const fig = pageRef.current?.querySelector<HTMLElement>('.hero-figure-inner');
-    const toX = fig && gsap.quickTo(fig, 'x', { duration: 1.2, ease: 'power3.out' });
-    const toY = fig && gsap.quickTo(fig, 'y', { duration: 1.2, ease: 'power3.out' });
-    const onMove = (e: MouseEvent) => {
-      toX?.((e.clientX / window.innerWidth - 0.5) * 18);
-      toY?.((e.clientY / window.innerHeight - 0.5) * 10);
-    };
-    window.addEventListener('mousemove', onMove);
     return () => {
-      window.removeEventListener('mousemove', onMove);
       if (idle) window.cancelIdleCallback(idle);
       window.clearTimeout(timer);
       ctx.revert();
@@ -159,55 +117,7 @@ export function HomePage() {
 
   return (
     <div ref={pageRef}>
-      {/* ================= HERO ================= */}
-      <section className="hero relative bg-[#cfe2df] h-[100svh] min-h-[38rem] max-h-[75rem] overflow-hidden">
-        {/* Operating theatre (Blender loop): surgeon in Carisafe gloves, nurses, draped patient */}
-        <div className="hero-figure absolute inset-0 will-change-transform">
-          <div className="hero-figure-inner absolute -inset-[3%] will-change-transform">
-            <OrScene
-              {...THEATRE}
-              alt="Surgeon operating on a patient wearing Carisafe sterile latex surgical gloves, with two scrub nurses"
-            />
-          </div>
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#eaf3f1]/85 via-[#eaf3f1]/45 to-transparent" />
-        </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#cfe2df]/80 to-transparent" />
-
-        {/* Product name */}
-        <div className="hero-title pointer-events-none absolute inset-x-0 bottom-20 px-3 text-center text-ink sm:bottom-[3.75rem]">
-          <p className="hero-fade font-wide text-[clamp(0.9rem,1.9vw,2rem)] font-extrabold uppercase tracking-[-0.02em]">
-            Sterile Latex Surgical Gloves
-          </p>
-          <h1 data-edit-whole="char" className="font-wide mt-2 overflow-hidden whitespace-nowrap text-[15.2vw] font-black uppercase leading-[0.82] tracking-[-0.055em]">
-            {HERO_PRODUCT.split('').map((ch, i) => (
-              <span key={i} className="hero-char inline-block">
-                {ch}
-              </span>
-            ))}
-          </h1>
-          <p className="sr-only">{COMPANY_INFO.tagline}</p>
-        </div>
-
-        {/* Vertical tab (certifications) */}
-        <Link
-          to="/certificates"
-          className="hero-fade absolute right-0 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-6 bg-white px-3 py-5 text-ink shadow-xl transition-colors hover:bg-ink hover:text-white sm:flex"
-        >
-          <ShieldCheck className="h-5 w-5" />
-          <span className="font-mono text-[0.625rem] font-semibold uppercase tracking-[0.2em] [writing-mode:vertical-rl] rotate-180">
-            ISO 13485 · BIS · CDSCO
-          </span>
-        </Link>
-
-        {/* Bottom info row */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-8 lg:px-12">
-          <div className="mx-auto grid max-w-[90rem] grid-cols-1 gap-2 sm:pr-36 lg:pr-0 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink sm:grid-cols-3">
-            <p className="hero-fade">Made in Mehsana, Gujarat — India</p>
-            <p className="hero-fade hidden text-center sm:block">Powdered &amp; Powder-Free · Sizes 5.5 – 9.0</p>
-            <p className="hero-fade hidden text-right sm:block">Manufacturing since {COMPANY_INFO.commencementDate}</p>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <Marquee
         tone="dark"

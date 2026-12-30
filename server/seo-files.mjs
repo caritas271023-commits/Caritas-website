@@ -84,10 +84,9 @@ const FILES = {
   '.well-known/ai-catalog.json': [ard, 'application/json'],
 };
 
-/** the big photo at the top of each page is asked for first; `sizes` is the same as on the page (src/components/PageBanner.tsx) */
-// "?v=2" must be the same here and in src/pages/HomePage.tsx: raise it when these pictures change, so browsers fetch the new ones at once
+/** the big photo at the top of each page is asked for first; `sizes` is the same as on the page (src/components/PageBanner.tsx, Hero.tsx) */
 const TOP_PHOTO = {
-  '/': ['/renders/theatre/wide.webp?v=2'],
+  '/': ['/renders/hero-hand.webp', '(min-width: 1024px) and (min-aspect-ratio: 1/1) 33vw, 80vw'],
   '/about': ['/images/cover-page-photo.jpeg', '(min-width: 1024px) 40vw, 92vw'],
   '/products': ['/renders/glove-surgical.webp', '(min-width: 1024px) 25vw, 55vw'],
   '/quality': ['/images/machine-1.jpeg', '(min-width: 1024px) 40vw, 92vw'],
@@ -95,15 +94,13 @@ const TOP_PHOTO = {
 };
 function preload(route, files) {
   const [src, sizes] = TOP_PHOTO[route] ?? [];
-  // upright screens show their own picture of the operating theatre (src/components/OrScene.tsx)
-  const upright = route === '/' ? '\n    <link rel="preload" as="image" href="/renders/theatre/tall.webp?v=2" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />' : '';
   if (!src) return '';
   // a photo changed in the page editor is not on the page any more
   const edits = JSON.parse(readFileSync(new URL('../src/data/siteEdits.json', import.meta.url), 'utf8'));
   if (Object.values(edits[route]?.images ?? {}).some((e) => e.from === src && e.to !== src)) return '';
   const small = new RegExp(`^assets/photos/${path.parse(src).name}-(\\d+)-[0-9a-f]{8}\\.webp$`);
   const set = sizes ? files.map((f) => small.exec(f)).filter(Boolean).map((m) => `/${m[0]} ${m[1]}w`) : [];
-  return `<link rel="preload" as="image" href="${src}"${set.length ? ` imagesrcset="${set.join(', ')}" imagesizes="${sizes}"` : ''} fetchpriority="high" />${upright}`;
+  return `<link rel="preload" as="image" href="${src}"${set.length ? ` imagesrcset="${set.join(', ')}" imagesizes="${sizes}"` : ''} fetchpriority="high" />`;
 }
 
 const head = (r, chunk, files = []) => `<title>${esc(r.title)}</title>
