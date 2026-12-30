@@ -217,7 +217,7 @@ export function ProductsPage() {
             </SectionHead>
           </div>
 
-          <div className="mt-14 grid gap-5 lg:grid-cols-12">
+          <div className="spec-boxes mt-14 grid gap-5 lg:grid-cols-12">
             <div data-reveal className="rounded-3xl bg-white p-7 ring-1 ring-line lg:col-span-5">
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-brand-600">Product Description</p>
               <div className="mt-5">
@@ -251,12 +251,12 @@ export function ProductsPage() {
               </div>
             </div>
 
-            <div data-reveal className="rounded-3xl bg-white p-7 ring-1 ring-line lg:col-span-4">
+            <div data-reveal className="@container rounded-3xl bg-white p-7 ring-1 ring-line lg:col-span-4">
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-brand-600">Minimum Thickness</p>
-              <div className="mt-6 space-y-5">
+              <div className="mt-6 grid gap-5 @lg:grid-cols-3 @lg:gap-7">
                 {SURGICAL_SPEC.thickness.map((t) => (
-                  <div key={t.location} data-edit-item>
-                    <div className="flex items-baseline justify-between gap-3">
+                  <div key={t.location} data-edit-item className="flex flex-col">
+                    <div className="flex items-baseline justify-between gap-3 @lg:flex-1 @lg:flex-col @lg:gap-1">
                       <span className="text-sm text-ink/65">{t.location}</span>
                       <span className="font-wide text-2xl font-black text-ink">
                         {t.value}
@@ -304,7 +304,7 @@ export function ProductsPage() {
 
             <div data-reveal className="flex flex-col rounded-3xl bg-brand-500 p-7 text-ink lg:col-span-5">
               <Package className="h-8 w-8" strokeWidth={1.5} />
-              <p className="mt-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em]">Product Packaging</p>
+              <p className="mt-auto pt-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em]">Product Packaging</p>
               <ul className="mt-4 space-y-3">
                 {SURGICAL_SPEC.packaging.map((x) => (
                   <li key={x} className="text-xl font-extrabold uppercase leading-tight">
@@ -325,7 +325,7 @@ export function ProductsPage() {
               <p>Product description, physical dimensions, thickness and safety limits of our powdered and powder-free examination gloves.</p>
             </SectionHead>
           </div>
-          <div className="mt-14 grid gap-5 lg:grid-cols-12">
+          <div className="spec-boxes mt-14 grid gap-5 lg:grid-cols-12">
             <div data-reveal className="rounded-3xl bg-white p-7 ring-1 ring-line lg:col-span-5">
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-brand-600">Product Description</p>
               <div className="mt-5">
@@ -373,7 +373,7 @@ export function ProductsPage() {
             </div>
             <div data-reveal className="flex flex-col rounded-3xl bg-brand-500 p-7 text-ink lg:col-span-5">
               <Package className="h-8 w-8" strokeWidth={1.5} />
-              <p className="mt-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em]">Product Packaging</p>
+              <p className="mt-auto pt-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em]">Product Packaging</p>
               <ul className="mt-4 space-y-3">
                 {EXAM_SPEC.packaging.map((x) => (
                   <li key={x} className="text-xl font-extrabold uppercase leading-tight">
