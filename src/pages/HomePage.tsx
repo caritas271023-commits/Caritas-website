@@ -281,14 +281,15 @@ export function HomePage() {
                 className="group relative flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-line transition-shadow hover:shadow-[0_30px_60px_-30px_rgba(7,20,15,0.35)]"
               >
                 <div className="hero-field relative flex aspect-[4/3.4] items-center justify-center overflow-hidden">
-                  <span className="absolute left-5 top-5 font-mono text-[0.6875rem] font-semibold text-ink/70">0{i + 1}</span>
-                  <span className="absolute right-5 top-5 rounded-full bg-white/80 px-3 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-wider text-ink">
+                  <span className="absolute left-5 top-5 z-10 rounded-full bg-white/90 ring-1 ring-ink/10 px-3 py-1 font-mono text-[0.6875rem] font-semibold text-ink">0{i + 1}</span>
+                  <span className="absolute bottom-5 right-5 z-10 rounded-full bg-white/90 ring-1 ring-ink/10 px-3 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-wider text-ink">
                     {p.brand}
                   </span>
                   <Img
                     src={p.image}
                     alt={p.name}
-                    sizes="(min-width: 1024px) 20vw, 60vw"
+                    sizes="(min-width: 1024px) 31vw, 92vw"
+                    photoClass="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     className="h-[86%] w-auto object-contain drop-shadow-[0_25px_30px_rgba(7,20,15,0.35)] transition-transform duration-700 ease-out group-hover:-translate-y-3 group-hover:rotate-[-3deg]"
                   />
                 </div>

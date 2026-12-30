@@ -93,9 +93,9 @@ export function ProductsPage() {
           <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div data-reveal className={`lg:col-span-5 ${idx === 1 ? 'lg:order-2' : ''}`}>
               <div className="hero-field relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-3xl lg:sticky lg:top-44">
-                <span className="absolute left-6 top-6 font-mono text-xs font-semibold text-ink/70">0{idx + 1} / 03</span>
-                <span className="absolute bottom-6 left-6 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/70">3D Render</span>
-                <Img src={p.image} alt={p.name} sizes="(min-width: 1024px) 30vw, 75vw" className="h-[80%] w-auto object-contain drop-shadow-[0_30px_35px_rgba(7,20,15,0.4)]" />
+                <span className="absolute left-6 top-6 z-10 rounded-full bg-white/90 ring-1 ring-ink/10 px-3 py-1 font-mono text-xs font-semibold text-ink">0{idx + 1} / 03</span>
+                <span className="absolute bottom-6 left-6 z-10 [:has(>img.object-cover)>&]:hidden font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/70">3D Render</span>
+                <Img src={p.image} alt={p.name} sizes="(min-width: 1024px) 40vw, 92vw" photoClass="absolute inset-0 h-full w-full object-cover object-top" className="h-[80%] w-auto object-contain drop-shadow-[0_30px_35px_rgba(7,20,15,0.4)]" />
               </div>
             </div>
 
@@ -181,7 +181,7 @@ export function ProductsPage() {
               return (
                 <article data-reveal key={s.title} className="flex flex-col overflow-hidden rounded-3xl bg-white/[0.04] ring-1 ring-white/10">
                   <div className="hero-field relative m-3 aspect-[4/3] overflow-hidden rounded-2xl">
-                    <Img src={s.image} alt={s.title} sizes="(min-width: 768px) 20vw, 55vw" className="absolute inset-0 m-auto h-[88%] w-auto object-contain drop-shadow-2xl" />
+                    <Img src={s.image} alt={s.title} sizes="(min-width: 768px) 30vw, 92vw" photoClass="absolute inset-0 h-full w-full object-cover object-top" className="absolute inset-0 m-auto h-[88%] w-auto object-contain drop-shadow-2xl" />
                   </div>
                   <div className="flex flex-1 flex-col p-7">
                     <h3 className="text-2xl font-extrabold uppercase">{s.title}</h3>

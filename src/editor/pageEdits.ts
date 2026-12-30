@@ -165,6 +165,7 @@ export class PageModel {
         img.className = `absolute inset-0 h-full w-full rounded-[inherit] ${el.dataset.photoSlot === 'contain' ? 'object-contain' : 'object-cover'}`;
         el.append(img);
       } else if (el.nextElementSibling instanceof HTMLVideoElement) el.nextElementSibling.style.display = 'none'; // hero film over its still
+      if (img.dataset.photoClass) img.className = img.dataset.photoClass; // a photo fills the box, a cut-out glove stands in it
       const small = photoAttrs(e.to, img.sizes.replace(/^auto, /, '') || '92vw', img.loading === 'lazy');
       for (const [name, value] of [['width', small.width], ['height', small.height], ['sizes', small.sizes], ['srcset', small.srcSet]] as const) {
         if (value) img.setAttribute(name, String(value));
