@@ -40,7 +40,7 @@ const GALLERY = [
   { src: '/images/formers-conveyor.jpeg', title: 'Glove Formers on the Move' },
   { src: '/images/gloves-on-walleting.jpeg', title: 'Gloves on the Walleting Machine' },
   { src: '/images/wallet-paper.jpeg', title: 'Paper Roll for Inner Wallets' },
-  { src: '/images/wallets-packing.jpeg', title: 'Wallets on the Packing Line' },
+  { src: '/images/wallets-packing-line.jpeg', title: 'Wallets on the Packing Line' },
 ];
 
 /* the client puts these two photos in with the page editor */
