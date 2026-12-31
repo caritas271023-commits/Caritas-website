@@ -124,7 +124,7 @@ export function AboutPage() {
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ['/images/formers-dipping.jpeg', 'Glove Formers at the Dipping Line'],
+              ['/images/formers-line.jpeg', 'Glove Formers at the Dipping Line'],
               ['/images/walleting-front.jpeg', 'Four Side Seal Pouch Machine'],
               ['/images/sterilisation-chambers.jpeg', 'Sterilisation Chambers'],
             ].map(([src, cap], i) => (
