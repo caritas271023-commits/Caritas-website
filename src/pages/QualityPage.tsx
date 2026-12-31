@@ -37,10 +37,10 @@ const GALLERY = [
   { src: '/images/cover-page-photo.jpeg', title: 'Caritas Safety Products Private Limited' },
   { src: '/images/factory-front.jpeg', title: 'Our Factory in Untva, Kadi' },
   { src: '/images/factory-campus.jpeg', title: 'Inside the Factory Campus' },
-  { src: '/images/former-chain.jpeg', title: 'Glove Formers on the Move' },
-  { src: '/images/gloves-walleting.jpeg', title: 'Gloves on the Walleting Machine' },
+  { src: '/images/formers-conveyor.jpeg', title: 'Glove Formers on the Move' },
+  { src: '/images/gloves-on-walleting.jpeg', title: 'Gloves on the Walleting Machine' },
   { src: '/images/wallet-paper.jpeg', title: 'Paper Roll for Inner Wallets' },
-  { src: '/images/wallets-line.jpeg', title: 'Wallets on the Packing Line' },
+  { src: '/images/wallets-packing.jpeg', title: 'Wallets on the Packing Line' },
 ];
 
 /* the client puts these two photos in with the page editor */

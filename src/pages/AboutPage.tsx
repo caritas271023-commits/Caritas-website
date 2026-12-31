@@ -126,7 +126,7 @@ export function AboutPage() {
             {[
               ['/images/formers-dipping.jpeg', 'Glove Formers at the Dipping Line'],
               ['/images/walleting-front.jpeg', 'Four Side Seal Pouch Machine'],
-              ['/images/steriliser-room.jpeg', 'Sterilisation Chambers'],
+              ['/images/sterilisation-chambers.jpeg', 'Sterilisation Chambers'],
             ].map(([src, cap], i) => (
               <div data-reveal key={src}>
                 <Photo src={src} alt={cap} caption={cap} index={`0${i + 1}`} />
