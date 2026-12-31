@@ -37,7 +37,6 @@ export function AboutPage() {
   return (
     <div ref={ref}>
       <PageBanner
-        index="01"
         title="About Us"
         subtitle={
           <>

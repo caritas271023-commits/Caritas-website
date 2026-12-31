@@ -8,7 +8,6 @@ interface PageBannerProps {
   title: string;
   subtitle: ReactNode;
   breadcrumb: string;
-  index?: string;
   imageUrl?: string;
   imageAlt?: string;
   placeholderLabel?: string;
@@ -16,7 +15,7 @@ interface PageBannerProps {
   render?: boolean;
 }
 
-export function PageBanner({ title, subtitle, breadcrumb, index = '00', imageUrl, imageAlt, placeholderLabel, render }: PageBannerProps) {
+export function PageBanner({ title, subtitle, breadcrumb, imageUrl, imageAlt, placeholderLabel, render }: PageBannerProps) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -40,7 +39,7 @@ export function PageBanner({ title, subtitle, breadcrumb, index = '00', imageUrl
             </Link>{' '}
             / <span className="text-brand-600">{breadcrumb}</span>
           </span>
-          <span>[{index}] — Caritas Safety Products</span>
+          <span>Caritas Safety Products</span>
         </div>
 
         <div className="mt-10 grid items-end gap-10 lg:grid-cols-12 lg:gap-14">

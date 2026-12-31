@@ -75,7 +75,6 @@ export function QualityPage() {
   return (
     <div ref={ref}>
       <PageBanner
-        index="03"
         title="Quality and Manufacturing"
         subtitle="Consistency is not a bonus; it is the product. Discover our 7-stage automated manufacturing, laboratory inspection, and certified quality credentials."
         breadcrumb="Quality & Manufacturing"

@@ -432,19 +432,19 @@ export function HomePage() {
               <Label index="07">Key Numbers</Label>
               <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/65">Optional Section</span>
             </div>
-            <h2 className="mt-5 text-[2.5rem] leading-[0.92] font-extrabold uppercase [word-spacing:0.1em] sm:text-6xl lg:text-[4.75rem]">Key Numbers</h2>
+            <h2 className="mt-4 text-3xl leading-[0.95] font-extrabold uppercase [word-spacing:0.1em] sm:text-4xl lg:text-5xl">Key Numbers</h2>
           </div>
-          {/* one wide row per number. The size of the number follows the width of its row (cqw), so it always fits */}
-          <div className="mt-14 divide-y divide-line rounded-3xl border border-line bg-white px-6 sm:px-10 lg:px-14">
+          {/* one row per number */}
+          <div className="mt-10 divide-y divide-line rounded-3xl border border-line bg-white px-6 sm:px-10 lg:px-14">
             {keyNumbers.map((n) => (
               <div
                 data-reveal
                 key={n.label}
-                className="@container py-10 md:grid md:grid-cols-[minmax(58%,max-content)_minmax(0,1fr)] md:gap-x-8 lg:py-12"
+                className="py-6 md:grid md:grid-cols-[minmax(36%,max-content)_minmax(0,1fr)] md:gap-x-8 lg:py-8"
               >
-                <p className="font-wide text-[24cqw] leading-[0.8] font-black tracking-tight md:row-span-2 md:self-center md:text-[14cqw]">{n.value}</p>
-                <p className="mt-8 text-xl leading-tight font-extrabold uppercase sm:text-2xl md:mt-0 md:self-end lg:text-[1.75rem]">{n.label}</p>
-                <p className="mt-2 leading-relaxed lg:text-lg">{n.note}</p>
+                <p className="font-wide text-4xl leading-none font-black tracking-tight sm:text-5xl md:row-span-2 md:self-center lg:text-6xl">{n.value}</p>
+                <p className="mt-4 text-base leading-tight font-extrabold uppercase sm:text-lg md:mt-0 md:self-end lg:text-xl">{n.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed lg:text-base">{n.note}</p>
               </div>
             ))}
           </div>

@@ -58,7 +58,7 @@ export function Container({ children, className = '' }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
 }
 
-/** Mono, uppercase technical label: "[01] — Label" */
+/** Mono, uppercase technical label: "— Label" */
 export function Label({
   index,
   children,
@@ -76,7 +76,8 @@ export function Label({
         tone === 'dark' ? 'text-brand-300' : 'text-brand-600'
       } ${className}`}
     >
-      {index && <span>[{index}]</span>}
+      {/* section numbers are not shown; the element stays because the page editor finds its saved changes by position and text */}
+      {index && <span style={{ display: 'none' }}>[{index}]</span>}
       <span className={`h-px w-8 ${tone === 'dark' ? 'bg-brand-300/40' : 'bg-brand-600/40'}`} />
       <span>{children}</span>
     </p>

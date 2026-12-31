@@ -83,7 +83,6 @@ export function ContactPage() {
   return (
     <div>
       <PageBanner
-        index="05"
         title="Contact Us"
         subtitle="We are happy to help. Reach out to our sales and manufacturing desk for quotations, samples, hospital tenders, and distributor partnerships."
         breadcrumb="Contact Us"

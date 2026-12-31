@@ -11,12 +11,11 @@ export function CertificatesPage() {
   return (
     <div ref={ref}>
       <PageBanner
-        index="04"
         title="Certificates"
         subtitle="We are committed to meeting applicable quality and regulatory requirements, supported by relevant certifications and licences, including ISO, CDSCO and ISI."
         breadcrumb="Certificates"
-        imageUrl="/images/certificates-banner.jpeg"
-        imageAlt="Our ISO 9001 and ISO 13485 certificates"
+        imageUrl="/images/iso-banner.jpeg"
+        imageAlt="ISO 9001:2015 and ISO 13485:2016 certified"
       />
 
       {/* ================= CERTIFICATIONS ================= */}

@@ -10,11 +10,11 @@ import {
   BROCHURE_MANUFACTURING_STAGES,
   COMPANY_INFO,
   DONNING_STEPS,
+  NITRILE_PRODUCT,
   PRODUCT_CATEGORIES,
   PRODUCT_DETAILS_TABLE,
   REMOVAL_STEPS,
   SAFETY_NOTES,
-  SPECIALTY_TYPES,
   STORAGE_INSTRUCTIONS,
   SURGICAL_SPEC,
   EXAM_SPEC,
@@ -42,7 +42,6 @@ export function ProductsPage() {
   return (
     <div ref={ref}>
       <PageBanner
-        index="02"
         title="Our Products"
         subtitle="Medical-grade latex surgical gloves, examination gloves, and specialty nitrile gloves engineered for clinical safety, comfort, and reliability."
         breadcrumb="Products"
@@ -87,15 +86,15 @@ export function ProductsPage() {
         </Container>
       </section>
 
-      {/* ================= SURGICAL & EXAMINATION ================= */}
-      {PRODUCT_CATEGORIES.slice(0, 2).map((p, idx) => (
-        <section key={p.id} id={p.id} className={`scroll-mt-40 border-t border-line py-24 sm:py-28 ${idx === 0 ? 'bg-white' : ''}`}>
+      {/* ================= SURGICAL, EXAMINATION & NITRILE ================= */}
+      {[...PRODUCT_CATEGORIES.slice(0, 2), NITRILE_PRODUCT].map((p, idx) => (
+        <section key={p.id} id={p.id} className={`scroll-mt-40 border-t border-line py-24 sm:py-28 ${idx === 1 ? '' : 'bg-white'}`}>
           <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div data-reveal className={`lg:col-span-5 ${idx === 1 ? 'lg:order-2' : ''}`}>
               <div className="hero-field relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-3xl lg:sticky lg:top-44">
-                <span className="absolute left-6 top-6 z-10 rounded-full bg-white/90 ring-1 ring-ink/10 px-3 py-1 font-mono text-xs font-semibold text-ink">0{idx + 1} / 03</span>
-                <span className="absolute bottom-6 left-6 z-10 [:has(>img.object-cover)>&]:hidden font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/70">3D Render</span>
-                <Img src={p.image} alt={p.name} sizes="(min-width: 1024px) 40vw, 92vw" photoClass="absolute inset-0 h-full w-full object-cover object-top" className="h-[80%] w-auto object-contain drop-shadow-[0_30px_35px_rgba(7,20,15,0.4)]" />
+                {idx < 2 && <span className="absolute left-6 top-6 z-10 rounded-full bg-white/90 ring-1 ring-ink/10 px-3 py-1 font-mono text-xs font-semibold text-ink">0{idx + 1} / 03</span>}
+                {idx < 2 && <span className="absolute bottom-6 left-6 z-10 [:has(>img.object-cover)>&]:hidden font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink/70">3D Render</span>}
+                <Img src={p.image} alt={p.name} sizes="(min-width: 1024px) 40vw, 92vw" photoClass="absolute inset-0 h-full w-full object-cover object-top" className={idx < 2 ? 'h-[80%] w-auto object-contain drop-shadow-[0_30px_35px_rgba(7,20,15,0.4)]' : 'absolute inset-0 h-full w-full object-cover object-top'} />
               </div>
             </div>
 
@@ -167,46 +166,6 @@ export function ProductsPage() {
           </Container>
         </section>
       ))}
-
-      {/* ================= SPECIALTY ================= */}
-      <section id="specialty" className="bg-grid-dark scroll-mt-40 bg-ink py-24 text-white sm:py-28">
-        <Container>
-          <div data-reveal>
-            <SectionHead index="03" label={PRODUCT_CATEGORIES[2].badge} title="Specialty Gloves" tone="dark">
-              <p>{PRODUCT_CATEGORIES[2].description}</p>
-            </SectionHead>
-          </div>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {SPECIALTY_TYPES.map((s) => {
-              return (
-                <article data-reveal key={s.title} className="flex flex-col overflow-hidden rounded-3xl bg-white/[0.04] ring-1 ring-white/10">
-                  <div className="hero-field relative m-3 aspect-[4/3] overflow-hidden rounded-2xl">
-                    <Img src={s.image} alt={s.title} sizes="(min-width: 768px) 30vw, 92vw" photoClass="absolute inset-0 h-full w-full object-cover object-top" className="absolute inset-0 m-auto h-[88%] w-auto object-contain drop-shadow-2xl" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="text-2xl font-extrabold uppercase">{s.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/65">{s.desc}</p>
-                    <div className="mt-6 flex-1">
-                      <SpecList rows={s.specs} tone="dark" />
-                    </div>
-                    <Link to="/contact#enquiry-form" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-white">
-                      Enquire Now <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <ul data-reveal className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCT_CATEGORIES[2].features.map((f) => (
-              <li key={f} className="flex items-start gap-2.5 rounded-2xl bg-white/[0.04] p-4 text-sm text-white/75 ring-1 ring-white/10">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
-                {f}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
 
       {/* ================= TECHNICAL DATA ================= */}
       <section id="specs" className="scroll-mt-40 py-24 sm:py-32">
@@ -302,10 +261,15 @@ export function ProductsPage() {
               </div>
             </div>
 
-            <div data-reveal className="flex flex-col rounded-3xl bg-brand-500 p-7 text-ink lg:col-span-5">
-              <Package className="h-8 w-8" strokeWidth={1.5} />
-              <p className="mt-auto pt-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em]">Product Packaging</p>
-              <ul className="mt-4 space-y-3">
+            <div data-reveal className="flex flex-col overflow-hidden rounded-3xl bg-ink text-white ring-1 ring-line lg:col-span-5">
+              <Img
+                src="/images/carisafe-surgical-box.webp"
+                alt="Carisafe latex surgical gloves box"
+                sizes="(min-width: 1024px) 40vw, 92vw"
+                className="h-60 w-full grow bg-white object-contain p-3"
+              />
+              <p className="px-7 pt-5 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-white/70">Product Packaging</p>
+              <ul className="mt-2 space-y-3 px-7 pb-6">
                 {SURGICAL_SPEC.packaging.map((x) => (
                   <li key={x} className="text-xl font-extrabold uppercase leading-tight">
                     {x}

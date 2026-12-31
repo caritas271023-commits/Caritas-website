@@ -294,7 +294,6 @@ export const CERTIFICATIONS = [
       'Latex surgical gloves Powdered and Powder free, Latex examination gloves Powdered and Powder free, and Nitrile examination gloves Powder free.',
     about:
       'The NSIC certificate is issued by The National Small Industries Corporation Limited, a Government of India Enterprise. It registers us as a small enterprise that can take part in the Central Government Store Purchase Programme, under the Single Point Registration Scheme. It covers our latex surgical gloves, latex examination gloves and nitrile examination gloves.',
-    pdfUrl: '/docs/NSIC-Certificate.pdf',
   },
 ];
 
@@ -359,6 +358,21 @@ export const PRODUCT_CATEGORIES = [
     ],
   },
 ];
+
+/* Nitrile gloves: every value here comes from the client (product table and home page, filled in with the page editor) */
+export const NITRILE_PRODUCT: (typeof PRODUCT_CATEGORIES)[number] = {
+  id: 'specialty', // the "Powder-free Nitrile Examination Gloves" tab points here
+  name: 'Powder-Free Nitrile Examination Gloves',
+  brand: 'Carisafe',
+  badge: 'Powder-Free',
+  image: '/images/nitrile-gloves.webp',
+  shortDesc: 'Powder-free nitrile examination gloves with a comfortable fit, flexibility and reliable protection.',
+  description:
+    'Powder-Free Nitrile Examination Gloves offer a comfortable fit, flexibility and reliable protection. Made from synthetic nitrile rubber. Suitable for medical examinations, healthcare facilities, laboratories and various professional applications. The powder-free design supports clean handling and reduces powder-related contamination.',
+  options: ['Powder-Free (Synthetic nitrile rubber)'],
+  sizes: ['XS', 'S', 'M', 'L', 'XL'],
+  features: ['Colour: Dark Blue', 'Length: 240 mm', 'Thickness: 0.08 – 0.11 mm', 'Packing: 100 pcs × 20 boxes = 2,000 pcs per carton'],
+};
 
 export const SPECIALTY_TYPES = [
   {
