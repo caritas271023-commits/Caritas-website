@@ -421,9 +421,18 @@
       "0/0/1/0/0/2/0:0": {
         "from": "Caritas Safety Products Private Limited was incorporated on 25 September 2023 with one focus: medical-grade hand protection made in India. After building and commissioning an automated plant at Untva, Mehsana (Gujarat), the company began commercial manufacturing in March 2025.",
         "to": "Caritas Safety Products Pvt. Ltd. was incorporated on 25 September 2023 with a vision to establish a specialised manufacturing company dedicated to medical-grade hand protection. Our journey began with a clear commitment to building a reliable manufacturing facility focused on quality, precision and international standards."
+      },
+      "0/0/3/0/1/0/0/1:0": {
+        "from": "Glove Formers at the Dipping Line",
+        "to": "Dipping line"
       }
     },
-    "images": {},
+    "images": {
+      "0/0/3/0/1/0/0/0/0": {
+        "from": "/images/formers-line.jpeg",
+        "to": "/images/edited/a55bc184e83936a6.webp"
+      }
+    },
     "links": {},
     "dups": [],
     "hidden": {
