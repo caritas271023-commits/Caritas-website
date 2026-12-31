@@ -496,6 +496,10 @@
       "0/0/2/0/0/0/1/0/0:0": {
         "from": "Two upstream stages prepare the latex; six machine-driven stages form, check, pack and sterilise every glove inside a clean, enclosed plant.",
         "to": "Every glove begins with carefully prepared natural latex. Through a series of controlled manufacturing processes, the latex is transformed into high-quality surgical gloves. From latex preparation and glove formation to quality inspection, packing and sterilisation, each stage is carried out with care to ensure consistent quality, safety and reliability."
+      },
+      "0/0/3/0/1/1/0/1:0": {
+        "from": "Finished Glove, Close View",
+        "to": "Auto walleting, Close View"
       }
     },
     "images": {
@@ -519,6 +523,10 @@
       "0/0/0/0/1/1/0/0": {
         "from": "/images/glove-formers.jpeg",
         "to": "/images/edited/dc2e5fa4fe23a115.webp"
+      },
+      "0/0/3/0/1/1/1": {
+        "from": "",
+        "to": "/images/edited/0397ce191be96a6c.webp"
       }
     },
     "links": {},
