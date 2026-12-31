@@ -132,6 +132,10 @@
       "0/0/8/0/1/0/1/4/5:0": {
         "from": "50 pairs × 4 boxes = 200 pairs per carton",
         "to": "100 pcs × 20 boxes = 2,000 pcs per carton"
+      },
+      "0/0/4/0/1/0/0:0": {
+        "from": "Carisafe / Onsafe",
+        "to": "Carisafe"
       }
     },
     "images": {
@@ -166,7 +170,9 @@
       "0/0/8/0/1/0/1/6": "Specialty — High-Sensitivity Gloves5.5 – 9.0270 – 285 mm0.14",
       "0/0/8/0/0/0": "[05]Technical SpecificationsProduct Details TableSizes, leng",
       "0/0/8/0": "[05]Technical SpecificationsProduct Details TableSizes, leng",
-      "0/0/9": "Packaging InformationAuto Walleting & Outer WalletingApprove"
+      "0/0/9": "Packaging InformationAuto Walleting & Outer WalletingApprove",
+      "0/0/3/0/0/0/0": "01 / 03",
+      "0/0/4/0/0/0/0": "02 / 03"
     },
     "order": {}
   },
