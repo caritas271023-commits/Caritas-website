@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Hero } from '../components/Hero';
 import { Img } from '../components/Img';
+import { MakeInIndia } from '../components/MakeInIndia';
 import { BoxFilm } from '../components/BoxFilm';
 import { FactoryScroll } from '../components/FactoryScroll';
 
@@ -381,7 +382,7 @@ export function HomePage() {
               title="Certifications"
               action={
                 <Link to="/certificates" className={btnOutline}>
-                  View All 5 Certificates
+                  View All {CERTIFICATIONS.length} Certificates
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               }
@@ -418,6 +419,8 @@ export function HomePage() {
               </a>
             ))}
           </div>
+
+          <MakeInIndia />
         </Container>
       </section>
 

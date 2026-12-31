@@ -294,7 +294,7 @@ export const CERTIFICATIONS = [
       'Latex surgical gloves Powdered and Powder free, Latex examination gloves Powdered and Powder free, and Nitrile examination gloves Powder free.',
     about:
       'The NSIC certificate is issued by The National Small Industries Corporation Limited, a Government of India Enterprise. It registers us as a small enterprise that can take part in the Central Government Store Purchase Programme, under the Single Point Registration Scheme. It covers our latex surgical gloves, latex examination gloves and nitrile examination gloves.',
-    pdfUrl: '', // no PDF on the website until the client says yes
+    pdfUrl: '/docs/NSIC-Certificate.pdf',
   },
 ];
 
