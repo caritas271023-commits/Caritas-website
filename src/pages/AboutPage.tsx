@@ -39,7 +39,16 @@ export function AboutPage() {
       <PageBanner
         index="01"
         title="About Us"
-        subtitle={COMPANY_INFO.brochureIntro}
+        subtitle={
+          <>
+            <p>
+              Caritas Safety Products Pvt. Ltd. is an India-based manufacturer specialising in high-quality latex surgical and examination gloves. Located in Mehsana, Gujarat, our automated manufacturing facility combines advanced technology, skilled expertise and stringent quality control to deliver reliable medical hand protection.
+            </p>
+            <p className="mt-5">
+              With an annual production capacity of 100 million gloves, we serve domestic and international markets through our own Carisafe brand and OEM private-label manufacturing partnerships. Driven by quality, precision and continuous improvement, we are committed to delivering dependable products that meet the evolving needs of the global healthcare industry. Caritas – Protecting the Hands That Protect the World.
+            </p>
+          </>
+        }
         breadcrumb="About Us"
         imageUrl="/images/factory-aerial.jpeg"
         imageAlt="Caritas Safety Products Factory Campus"

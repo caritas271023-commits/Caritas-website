@@ -91,6 +91,8 @@ export function Hero() {
             <ShieldCheck className="h-4 w-4 shrink-0" />
             ISO 13485 · BIS · CDSCO
           </Link>
+          {/* phones: bigger screens show it at the top right */}
+          <Img src="/images/make-in-india.webp" alt="Make in India" sizes="9rem" className="hero-fade mt-7 h-auto w-36 sm:hidden" />
         </div>
 
         <div className={`${small} absolute inset-x-8 bottom-7 z-10 hidden justify-between text-ink/65 sm:flex lg:inset-x-12 side:bottom-auto side:top-[max(6.5rem,17svh)]`}>
@@ -99,7 +101,7 @@ export function Hero() {
             <p>Sizes 6.0 – 8.0</p>
           </div>
           <div className="hero-fade text-right">
-            <p>Make in India</p>
+            <Img src="/images/make-in-india.webp" alt="Make in India" sizes="14rem" className="mb-3 ml-auto h-auto w-44 lg:w-52" />
             <p>Manufacturing since {COMPANY_INFO.commencementDate}</p>
           </div>
         </div>
