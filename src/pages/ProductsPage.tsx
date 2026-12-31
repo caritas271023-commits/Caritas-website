@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowUpRight, Check, Download, FileText, Hand, MessageCircle, Package, Thermometer } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
@@ -21,6 +21,9 @@ import {
 } from '../data/siteData';
 
 
+/** tab id -> section on the page */
+const TAB_SECTIONS: [string, string][] = [['all', 'range'], ...PRODUCT_CATEGORIES.map((c): [string, string] => [c.id, c.id]), ['specs', 'specs']];
+
 const isPlaceholder = (v: string) => v.includes('Lorem');
 
 const th = 'px-5 py-4 text-left font-mono text-[0.625rem] font-medium uppercase tracking-[0.16em] text-white/60';
@@ -31,7 +34,45 @@ export function ProductsPage() {
   const ref = useRef<HTMLDivElement | null>(null);
   useReveal(ref);
 
+  // the tab follows the section on screen: a section is "on screen" when it crosses a line 40% down the window
+  const tabs = useRef<HTMLDivElement | null>(null);
+  const goingTo = useRef<string | null>(null); // a tab was pressed: do not light up the tabs in between
+  useEffect(() => {
+    const parts = TAB_SECTIONS.map(([tab, id]) => ({ tab, el: document.getElementById(id) })).filter((x): x is { tab: string; el: HTMLElement } => !!x.el);
+    const io = new IntersectionObserver(
+      (list) => {
+        const hit = list.find((e) => e.isIntersecting);
+        let tab = parts.find((x) => x.el === hit?.target)?.tab;
+        // above the first section, or below the last one
+        const line = window.innerHeight * 0.4;
+        if (!tab && parts[0].el.getBoundingClientRect().top > line) tab = 'all';
+        if (!tab && parts[parts.length - 1].el.getBoundingClientRect().bottom < line) tab = 'specs';
+        if (!tab || (goingTo.current && goingTo.current !== tab)) return;
+        goingTo.current = null;
+        setActiveTab(tab);
+      },
+      { rootMargin: '-40% 0px -60% 0px' },
+    );
+    parts.forEach((x) => io.observe(x.el));
+    const free = () => (goingTo.current = null);
+    window.addEventListener('wheel', free, { passive: true });
+    window.addEventListener('touchmove', free, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('wheel', free);
+      window.removeEventListener('touchmove', free);
+    };
+  }, []);
+
+  // on a phone the bar is wider than the screen: keep the lit tab in view
+  useEffect(() => {
+    const bar = tabs.current;
+    const b = bar?.querySelector<HTMLElement>('[aria-current]');
+    if (bar && b) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+  }, [activeTab]);
+
   const scrollTo = (id: string) => {
+    goingTo.current = id === activeTab ? null : id;
     setActiveTab(id);
     document.getElementById(id === 'all' ? 'range' : id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -53,12 +94,13 @@ export function ProductsPage() {
       {/* ================= CATEGORY TABS ================= */}
       <div className="sticky top-[5.5rem] z-30 mt-4 sm:top-24">
         <Container>
-          <div className="flex gap-1 overflow-x-auto rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_-15px_rgba(7,20,15,0.3)] ring-1 ring-line backdrop-blur-xl">
+          <div ref={tabs} className="relative flex gap-1 overflow-x-auto rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_-15px_rgba(7,20,15,0.3)] ring-1 ring-line backdrop-blur-xl">
             {[{ id: 'all', name: 'All Categories' }, ...PRODUCT_CATEGORIES, { id: 'specs', name: 'Technical Data' }].map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => scrollTo(c.id)}
+                aria-current={activeTab === c.id ? 'true' : undefined}
                 className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   activeTab === c.id ? 'bg-ink text-white' : 'text-ink/65 hover:bg-ink/5 hover:text-ink'
                 }`}
