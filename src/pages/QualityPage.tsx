@@ -35,12 +35,18 @@ const STANDARDS = [
 
 const GALLERY = [
   { src: '/images/cover-page-photo.jpeg', title: 'Caritas Safety Products Private Limited' },
-  { src: '/images/machine-1.jpeg', title: 'Stage 01: Production Line & Auto Stripping' },
-  { src: '/images/machine-2.jpeg', title: 'Stage 02: Tumbling Area' },
-  { src: '/images/machine-3.jpeg', title: 'Stage 03: Auto Quality Check Machine' },
-  { src: '/images/machine-4.jpeg', title: 'Stage 04: Auto Walleting Machine' },
-  { src: '/images/machine-5.jpeg', title: 'Stage 05: Outer Walleting Machine' },
-  { src: '/images/machine-6.jpeg', title: 'Stage 06: Final Stage Sterility' },
+  { src: '/images/factory-front.jpeg', title: 'Our Factory in Untva, Kadi' },
+  { src: '/images/factory-campus.jpeg', title: 'Inside the Factory Campus' },
+  { src: '/images/former-chain.jpeg', title: 'Glove Formers on the Move' },
+  { src: '/images/gloves-walleting.jpeg', title: 'Gloves on the Walleting Machine' },
+  { src: '/images/wallet-paper.jpeg', title: 'Paper Roll for Inner Wallets' },
+  { src: '/images/wallets-line.jpeg', title: 'Wallets on the Packing Line' },
+];
+
+/* the client puts these two photos in with the page editor */
+const GALLERY_SLOTS = [
+  { title: 'Quality Testing Lab', missing: 'Yaha Quality Testing Lab / Water Leak Test ki photo aani chahiye', contain: false },
+  { title: 'Carisafe Surgical Gloves Box', missing: 'Yaha Finished Carton Dispatch Warehouse ki photo aani chahiye', contain: true },
 ];
 
 /* Full journey: the two upstream stages + the 6 machine-driven brochure stages */
@@ -48,7 +54,7 @@ const JOURNEY = [
   { ...SEVEN_STEP_PROCESS[0], tagline: SEVEN_STEP_PROCESS[0].shortDesc },
   { ...SEVEN_STEP_PROCESS[1], tagline: SEVEN_STEP_PROCESS[1].shortDesc },
   ...BROCHURE_MANUFACTURING_STAGES,
-].map((s, i) => ({ ...s, step: String(i + 1).padStart(2, '0') }));
+];
 
 const QC_TESTS = [
   { title: 'Freedom from Holes', desc: 'Water leak testing of sampled gloves from every batch.', value: 'AQL 0.65' },
@@ -73,8 +79,8 @@ export function QualityPage() {
         title="Quality and Manufacturing"
         subtitle="Consistency is not a bonus; it is the product. Discover our 7-stage automated manufacturing, laboratory inspection, and certified quality credentials."
         breadcrumb="Quality & Manufacturing"
-        imageUrl="/images/machine-1.jpeg"
-        imageAlt="Automated Dipping and Production Line"
+        imageUrl="/images/glove-formers.jpeg"
+        imageAlt="Glove formers on the production line"
       />
 
       {/* ================= QUALITY PROMISE ================= */}
@@ -110,10 +116,12 @@ export function QualityPage() {
           </div>
 
           <ol className="mt-16 border-t border-ink/15">
-            {JOURNEY.map((s) => (
+            {JOURNEY.map((s, i) => (
               <li data-reveal key={s.title} className="grid gap-8 border-b border-ink/15 py-10 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-2">
-                  <span className="font-wide text-6xl font-black leading-none text-brand-500 lg:text-7xl">{s.step}</span>
+                {/* a dot for each step, joined by a line on big screens */}
+                <div aria-hidden="true" className="relative pl-2 pt-2 lg:col-span-2">
+                  <span className="relative z-[1] block h-5 w-5 rounded-full bg-brand-500 ring-8 ring-brand-100" />
+                  {i < JOURNEY.length - 1 && <span className="absolute -bottom-[5.5rem] left-[1.0625rem] top-7 hidden w-0.5 bg-brand-500/25 lg:block" />}
                 </div>
                 <div className="lg:col-span-5">
                   <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink/65">{s.tagline}</p>
@@ -149,10 +157,10 @@ export function QualityPage() {
 
           <div className="mt-14 grid gap-5 lg:grid-cols-12">
             <div data-reveal className="grid gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-line sm:grid-cols-2 lg:col-span-8">
-              {QC_TESTS.map((t, i) => (
+              {QC_TESTS.map((t) => (
                 <div key={t.title} className="flex flex-col bg-white p-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[0.6875rem] text-brand-600">T-0{i + 1}</span>
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-brand-500 ring-4 ring-brand-100" />
                     <span className="font-wide text-lg font-black text-ink">{t.value}</span>
                   </div>
                   <h3 className="mt-6 text-lg font-extrabold uppercase text-ink">{t.title}</h3>
@@ -161,7 +169,7 @@ export function QualityPage() {
               ))}
             </div>
             <div data-reveal className="flex flex-col gap-5 lg:col-span-4">
-              <Photo src="/images/machine-3.jpeg" alt="Auto Quality Check Machine" caption="Auto Quality Check Machine" />
+              <Photo src="/images/gloves-close.jpeg" alt="Finished surgical glove, close view" caption="Finished Glove, Close View" />
               <ImagePlaceholder label="Yaha Quality Control Lab Testing ki photo aani chahiye" aspectClass="aspect-[4/3]" />
             </div>
           </div>
@@ -192,16 +200,22 @@ export function QualityPage() {
       <section className="border-t border-line bg-white py-24 sm:py-32">
         <Container>
           <div data-reveal>
-            <SectionHead index="05" label="Factory & Lab Gallery" title="Inside Our Mehsana Manufacturing Facility" />
+            <SectionHead index="04" label="Factory & Lab Gallery" title="Inside Our Mehsana Manufacturing Facility" />
           </div>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {GALLERY.map((img, i) => (
+            {GALLERY.map((img) => (
               <div data-reveal key={img.src}>
-                <Photo src={img.src} alt={img.title} caption={img.title} index={String(i + 1).padStart(2, '0')} aspect="aspect-[16/10]" />
+                <Photo src={img.src} alt={img.title} caption={img.title} aspect="aspect-[16/10]" />
               </div>
             ))}
-            <ImagePlaceholder label="Yaha Quality Testing Lab / Water Leak Test ki photo aani chahiye" aspectClass="aspect-[16/10] sm:aspect-auto sm:h-full" />
-            <ImagePlaceholder label="Yaha Finished Carton Dispatch Warehouse ki photo aani chahiye" aspectClass="aspect-[16/10] sm:aspect-auto sm:h-full" />
+            {GALLERY_SLOTS.map((slot) => (
+              <figure data-reveal key={slot.title} className="overflow-hidden rounded-2xl bg-ink">
+                <div className="relative overflow-hidden bg-white">
+                  <ImagePlaceholder label={slot.missing} contain={slot.contain} aspectClass="aspect-[16/10]" className="rounded-none! border-none!" />
+                </div>
+                <figcaption className="px-5 py-4 text-sm font-semibold text-white">{slot.title}</figcaption>
+              </figure>
+            ))}
           </div>
         </Container>
       </section>

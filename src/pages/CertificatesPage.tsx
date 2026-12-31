@@ -15,8 +15,8 @@ export function CertificatesPage() {
         title="Certificates"
         subtitle="We are committed to meeting applicable quality and regulatory requirements, supported by relevant certifications and licences, including ISO, CDSCO and ISI."
         breadcrumb="Certificates"
-        imageUrl="/images/machine-3.jpeg"
-        imageAlt="Auto Quality Check Machine"
+        imageUrl="/images/certificates-banner.jpeg"
+        imageAlt="Our ISO 9001 and ISO 13485 certificates"
       />
 
       {/* ================= CERTIFICATIONS ================= */}
@@ -39,7 +39,7 @@ export function CertificatesPage() {
                 <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-white/10 py-5 text-xs">
                   <div>
                     <dt className="font-mono uppercase tracking-wider text-white/65">Licence / Cert No.</dt>
-                    <dd className="mt-1 font-mono font-bold text-white">{c.certNumber}</dd>
+                    <dd className="mt-1 break-words font-mono font-bold text-white">{c.certNumber}</dd>
                   </div>
                   <div>
                     <dt className="font-mono uppercase tracking-wider text-white/65">Validity / Due</dt>
@@ -57,7 +57,7 @@ export function CertificatesPage() {
 
                 <p className="mt-5 flex-1 text-xs leading-relaxed text-white/65">Scope: {c.scope}</p>
 
-                <div className="mt-6 flex flex-wrap gap-3">
+                {c.pdfUrl && <div className="mt-6 flex flex-wrap gap-3">
                   <a
                     href={c.pdfUrl}
                     target="_blank"
@@ -75,7 +75,7 @@ export function CertificatesPage() {
                     <Download className="h-3.5 w-3.5" />
                     Download
                   </a>
-                </div>
+                </div>}
               </article>
             ))}
           </div>

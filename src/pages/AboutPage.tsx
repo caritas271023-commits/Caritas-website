@@ -13,6 +13,14 @@ import {
 
 const VALUE_ICONS = [Award, ShieldCheck, CheckCircle2, HeartHandshake];
 
+/* the home page shows the same points: the last three are said in other words here */
+const STRENGTHS = [
+  ...WHAT_SETS_US_APART.slice(0, 4),
+  { title: 'Certificates You Can Check', desc: 'Our work is backed by ISO, CDSCO and ISI certificates and licences. You can open and read each one on our Certificates page.' },
+  { title: 'Ready for Bulk Orders', desc: 'Our plant is set up for large orders and regular supply, so you can plan your stock with ease.' },
+  { title: 'A Partner for the Long Term', desc: 'Steady quality, fair prices, delivery on time and quick answers: this is how we build long relationships.' },
+];
+
 export function AboutPage() {
   const ref = useRef<HTMLDivElement | null>(null);
   useReveal(ref);
@@ -33,7 +41,7 @@ export function AboutPage() {
         title="About Us"
         subtitle={COMPANY_INFO.brochureIntro}
         breadcrumb="About Us"
-        imageUrl="/images/cover-page-photo.jpeg"
+        imageUrl="/images/factory-aerial.jpeg"
         imageAlt="Caritas Safety Products Factory Campus"
       />
 
@@ -107,9 +115,9 @@ export function AboutPage() {
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ['/images/machine-1.jpeg', 'Production Line & Auto Stripping'],
-              ['/images/machine-3.jpeg', 'Auto Quality Check Machine'],
-              ['/images/machine-6.jpeg', 'Final Stage Sterility'],
+              ['/images/formers-dipping.jpeg', 'Glove Formers at the Dipping Line'],
+              ['/images/walleting-front.jpeg', 'Four Side Seal Pouch Machine'],
+              ['/images/steriliser-room.jpeg', 'Sterilisation Chambers'],
             ].map(([src, cap], i) => (
               <div data-reveal key={src}>
                 <Photo src={src} alt={cap} caption={cap} index={`0${i + 1}`} />
@@ -123,10 +131,10 @@ export function AboutPage() {
       <section className="bg-grid-dark bg-ink py-24 text-white sm:py-32">
         <Container>
           <div data-reveal>
-            <SectionHead index="03" label="What Makes Us Different" title="What Sets Us Apart" tone="dark" />
+            <SectionHead index="03" label="What Makes Us Different" title="Our Strengths" tone="dark" />
           </div>
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            {WHAT_SETS_US_APART.map((w, i) => (
+            {STRENGTHS.map((w, i) => (
               <div data-reveal key={w.title} className="bg-ink p-7 sm:p-8">
                 <span className="font-mono text-xs text-brand-400">0{i + 1}</span>
                 <h3 className="mt-6 text-xl font-extrabold uppercase leading-tight">{w.title}</h3>

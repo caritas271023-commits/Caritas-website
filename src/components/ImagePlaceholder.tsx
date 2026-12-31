@@ -5,6 +5,8 @@ interface ImagePlaceholderProps {
   aspectClass?: string;
   compact?: boolean;
   className?: string;
+  /** show the whole photo put in here instead of filling the box and cutting the sides */
+  contain?: boolean;
 }
 
 export function ImagePlaceholder({
@@ -12,10 +14,11 @@ export function ImagePlaceholder({
   aspectClass = 'aspect-[4/3]',
   compact = false,
   className = '',
+  contain = false,
 }: ImagePlaceholderProps) {
   return (
     <div
-      data-photo-slot
+      data-photo-slot={contain ? 'contain' : ''}
       className={`bg-missing relative flex flex-col items-center justify-center rounded-xl border border-dashed border-red-300 text-center ${aspectClass} ${
         compact ? 'p-3' : 'p-6'
       } ${className}`}

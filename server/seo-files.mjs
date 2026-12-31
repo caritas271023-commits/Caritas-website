@@ -33,7 +33,7 @@ ${PRODUCT_CATEGORIES.map((p) => `- [${p.name}](${absolute(`/products#${p.id}`)})
 
 ## Certifications
 
-${CERTIFICATIONS.map((c) => `- [${c.title}](${absolute(c.pdfUrl)}): ${c.subtitle}. Licence / certificate number ${c.certNumber}, issued by ${c.issuer}. Validity: ${c.validUntil}.`).join('\n')}
+${CERTIFICATIONS.map((c) => `- ${c.pdfUrl ? `[${c.title}](${absolute(c.pdfUrl)})` : c.title}: ${c.subtitle}. Licence / certificate number ${c.certNumber}, issued by ${c.issuer}. Validity: ${c.validUntil}.`).join('\n')}
 
 ## Manufacturing
 

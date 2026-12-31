@@ -282,6 +282,20 @@ export const CERTIFICATIONS = [
       'The Market Standing Certificate is issued by CDSCO, under the Directorate General of Health Services, Government of India. It confirms that our licensed products are made and supplied in the market as approved. It covers Carisafe surgical latex gloves and Carisafe and Onsafe examination gloves. Buyers often ask for it in hospital and government tenders. It is proof that our gloves are an approved product in the Indian market.',
     pdfUrl: '/docs/Market-Standing-Certificate.pdf',
   },
+  {
+    id: 'nsic',
+    title: 'NSIC Certificate',
+    subtitle: 'Government Purchase Enlistment Certificate',
+    certNumber: 'NSIC/GP/AHM/2026/0058620',
+    issuer: 'The National Small Industries Corporation Limited, Ahmedabad (A Government of India Enterprise)',
+    issuedDate: '21 December 2026',
+    validUntil: '20 December 2028',
+    scope:
+      'Latex surgical gloves Powdered and Powder free, Latex examination gloves Powdered and Powder free, and Nitrile examination gloves Powder free.',
+    about:
+      'The NSIC certificate is issued by The National Small Industries Corporation Limited, a Government of India Enterprise. It registers us as a small enterprise that can take part in the Central Government Store Purchase Programme, under the Single Point Registration Scheme. It covers our latex surgical gloves, latex examination gloves and nitrile examination gloves.',
+    pdfUrl: '', // no PDF on the website until the client says yes
+  },
 ];
 
 export const PRODUCT_CATEGORIES = [
